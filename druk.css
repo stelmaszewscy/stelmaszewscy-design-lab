@@ -2,6 +2,7 @@
 @import url('family-contrast.css') screen;
 @import url('ancestor-compact.css') screen;
 @import url('stelmaszewscy-cards.css') screen;
+@import url('sosa-couples.css') screen;
 @media screen{.prn{display:inline-block;margin-top:10px;font:700 .8rem "Courier New",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--red,#8b1e1e)}}
 @media print{
 @page{size:A4;margin:14mm}
