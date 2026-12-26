@@ -13,5 +13,15 @@
 .sosa-pair .anc-meta{margin-top:7px;font:400 .78rem/1.45 Georgia,serif;color:#f2e5cf;overflow-wrap:anywhere}
 .sosa-pair .anc-meta div+div{margin-top:3px}.sosa-pair .anc-note{font-size:.77rem;margin-top:6px;padding-top:6px}
 h3.gen{font-size:1.15rem;padding:7px 11px;margin:23px 0 9px}
-@media(max-width:760px){.anc-grid{grid-template-columns:1fr!important;gap:9px}.sosa-pair{padding:7px}.sosa-pair-members{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}.sosa-pair .anc-card{padding:8px 7px}.sosa-pair .anc-name{font-size:clamp(.82rem,3.4vw,1rem)}.sosa-pair .anc-meta{font-size:clamp(.7rem,2.7vw,.8rem)}.sosa-pair .anc-sosa{font-size:.67rem}}
+/* Mobile: two couple modules across, but father and mother stacked inside each. */
+@media(max-width:760px){
+.anc-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+.sosa-pair{padding:7px 6px;min-width:0}
+.sosa-pair-title{font-size:clamp(.62rem,2.1vw,.77rem);letter-spacing:0;line-height:1.35}
+.sosa-pair-members{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px;align-items:start}
+.sosa-pair .anc-card{padding:9px 8px;min-width:0}
+.sosa-pair .anc-name{font-size:clamp(.86rem,3.4vw,1.04rem);line-height:1.35;overflow-wrap:break-word}
+.sosa-pair .anc-meta{font-size:clamp(.75rem,2.8vw,.88rem);line-height:1.45}
+.sosa-pair .anc-sosa{font-size:.7rem}
+}
 }
