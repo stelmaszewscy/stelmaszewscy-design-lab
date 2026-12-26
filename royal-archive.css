@@ -1,3 +1,4 @@
+/* merged: royal-archive.css */
 /* ROYAL ARCHIVE DELUXE | Design Lab. CSS only; genealogical records unchanged. */
 @media screen {
 :root{--paper:#0a1422;--paper2:#192b3e;--ink:#f4e9d5;--red:#dfb66c;--gold:#d7ac60;--line:#92784f;--shadow:rgba(0,0,0,.36)}
@@ -24,4 +25,153 @@ h3.gen{font:600 clamp(1.2rem,2.7vw,1.55rem)/1.4 Georgia,serif;color:#f0cd8e;marg
 .anc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 32px}.anc-card{min-width:0;min-height:120px;padding:18px;background:linear-gradient(140deg,#253d51,#14283c);border:1px solid #a88c5c;border-radius:8px;box-shadow:inset 0 0 0 3px #1a2e41,0 9px 25px #07101a;opacity:1}.anc-card.unknown{opacity:1;background:#1b2c3d;border:1px dashed #9a8a6f}.anc-top{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:12px}.anc-right{display:flex;align-items:center;gap:9px}.anc-sosa{background:linear-gradient(135deg,#f2d493,#bf914e);color:#122237;border-radius:5px;padding:3px 10px;font:700 .86rem/1.4 'Courier New',monospace}.anc-name{font:700 clamp(1.12rem,2vw,1.45rem)/1.35 Georgia,serif;color:#fff2da;overflow-wrap:anywhere}.anc-card.unknown .anc-name{color:#ded6ca}.anc-meta{font:400 1rem/1.6 Georgia,serif;color:#f1e5d3;margin-top:10px;overflow-wrap:anywhere}.anc-meta div+div{color:#e3cba7;margin-top:5px}.anc-note{font-size:.92rem;color:#e3cba7}
 @media(max-width:650px){.wrap{padding:12px 10px 40px}header{padding:32px 10px}.anc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.anc-card{min-height:0;padding:11px 9px;border-radius:5px}.anc-top{gap:8px}.anc-name{font-size:clamp(.9rem,3.4vw,1.1rem)}.anc-meta{font-size:clamp(.78rem,2.8vw,.9rem);line-height:1.45}.anc-sosa{font-size:.72rem;padding:2px 6px}.anc-right{gap:5px}.anc-lv{width:9px;height:9px}h3.gen{padding:10px;font-size:1.16rem}.map-box{border-width:4px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+}
+
+
+/* merged: family-contrast.css */
+/* Royal Archive: readable family relationships. Screen only; no data changes. */
+@media screen {
+/* descendant lineage */
+ol.chain::before{border-left:2px solid #caa567}
+ol.chain>li{background:linear-gradient(135deg,#223a50,#14283d);border:1px solid #a88c5c;border-left:4px solid #cba566;color:#f7ebd8;box-shadow:0 9px 25px rgba(0,0,0,.27);border-radius:5px;padding:15px 17px;margin-bottom:18px}
+ol.chain>li::before{background:#14283d;border:3px solid #dfb66c;box-shadow:0 0 0 3px #0d1b2b}
+ol.chain>li.first::before{background:#dfb66c}
+ol.chain>li.last{border-left:5px solid #edc680}
+.chain .gen{color:#e9bf78;font-weight:bold;font-size:.76rem}
+.chain .nm{color:#fff2d9;font-size:clamp(1.13rem,2.5vw,1.4rem);line-height:1.4}
+.chain .d{color:#e8c586;font-size:.9rem}
+.chain .m,.chain .z{color:#e9dfce;opacity:1;font-size:.9rem}
+.chain details{margin-top:12px;border:1px solid #806f55;border-radius:4px;background:#13283c;overflow:hidden}
+.chain details>summary{color:#f1d39d;background:#243c50;padding:10px 13px;font-weight:700;font-size:.82rem;list-style-position:inside}
+.chain details[open]>summary{border-bottom:1px solid #806f55;background:#2a4256}
+.chain details>summary:hover{background:#344d61}
+/* siblings and descendants */
+.sib{padding:8px 12px 12px;margin:0;background:#13283c}
+.sib li{color:#f5e8d5;background:transparent;border-bottom:1px dotted #74674f;font-size:.93rem;padding:8px 6px;overflow-wrap:anywhere}
+.sib li:last-child{border-bottom:0}
+.sib .c{color:#f1c47c;font-size:.8rem;font-weight:700}
+.sib .sp{color:#d9d6cd;opacity:1;font-size:.85rem;margin:4px 0 0 10px}
+.sib li.marriage-mark{background:linear-gradient(90deg,hsl(var(--marriage-hue),27%,28%),#20374a);color:#fff2dc;border:1px solid hsl(var(--marriage-hue),43%,57%);border-left:4px solid hsl(var(--marriage-hue),62%,68%);border-radius:3px;padding:9px 11px;margin:7px 0}
+.sib li.marriage-mark .sp{color:#f5e4c8}
+/* separate marriage groups, dark with light text */
+.marriages{gap:12px;margin:14px 0 7px}
+.marriage-card{background:linear-gradient(135deg,hsl(var(--marriage-hue),27%,26%),#1b3044);border:1px solid hsl(var(--marriage-hue),37%,55%);border-left:5px solid hsl(var(--marriage-hue),62%,68%);border-radius:5px;color:#f8ebd8;padding:14px;box-shadow:0 7px 17px rgba(0,0,0,.25);min-width:0;overflow-wrap:anywhere}
+.marriage-title{color:#fff1d5;font-size:1.04rem;line-height:1.45}
+.marriage-meta{color:#e5d7c2;opacity:1;font-size:.85rem}
+.marriage-children{color:#f8ebd8;border-top:1px dotted #b49a73;padding-top:9px;font-size:.9rem;line-height:1.65}
+.marriage-children li{color:#f8ebd8;padding:3px 0}
+.marriage-card a,.sib a{color:#ffda95;text-decoration:underline;text-underline-offset:3px}
+/* side branches and children of the Stelmaszewski line */
+.stel-child{background:linear-gradient(145deg,#273f53,#14283d);color:#f5e9d6;border:1px solid #9c8154;border-left:4px solid #dfb66c;border-radius:5px;box-shadow:0 9px 22px rgba(0,0,0,.26);padding:15px}
+.stel-child strong{color:#fff0d4;font-size:1.12rem}
+.stel-child small{color:#eac27d;font-size:.85rem}
+.stel-child em,.stel-child .stel-spouse{color:#e8dfd0;opacity:1}
+.stel-child .stel-status{color:#f2cc8c;background:#233c50;border:1px solid #9d8258;border-radius:3px;padding:4px 7px}
+a.stel-child:hover{transform:translateY(-3px);border-color:#f1c781;box-shadow:0 16px 30px rgba(0,0,0,.36);color:#fff5e2}
+@media(max-width:600px){.marriages{grid-template-columns:1fr}.marriage-card{padding:12px}.sib{padding:6px 9px}.chain .nm{font-size:1.17rem}}
+}
+
+
+/* merged: ancestor-compact.css */
+/* Compact ancestor presentation; Sosa couples generated in osoba.html. */
+@media screen {
+.anc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px;margin:12px 0 26px;align-items:stretch}
+.sosa-pair{display:block;min-width:0;background:linear-gradient(145deg,#22394d,#142638);border:1px solid #b49763;border-left:4px solid #dfb66c;border-radius:6px;padding:10px 12px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.sosa-pair-title{display:block;color:#f0cb86;font:700 .82rem/1.4 'Courier New',monospace;letter-spacing:.06em;margin:0 0 9px;overflow-wrap:anywhere}
+.sosa-pair-members{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px;align-items:stretch}
+.sosa-pair .anc-card{min-width:0;min-height:0;margin:0;padding:9px;background:#1b3044;border:1px solid #876f4c;border-radius:4px;box-shadow:none;overflow-wrap:anywhere}
+.sosa-pair .anc-card.sosa-father{border-left:3px solid #d7ac60}.sosa-pair .anc-card.sosa-mother{border-left:3px solid #8bb8c1}
+.sosa-pair .anc-card.unknown,.sosa-pair .anc-card.sosa-missing{background:#17293a;border-style:dashed;opacity:.85}
+.sosa-pair .anc-top{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:5px}.sosa-pair .anc-right{display:inline-flex;align-items:center;gap:6px}
+.sosa-pair .anc-sosa{padding:2px 6px;font:700 .72rem/1.4 'Courier New',monospace;border-radius:3px;background:#e4bd77;color:#142439}
+.sosa-pair .anc-name{display:block;font:700 clamp(.86rem,1.3vw,1.05rem)/1.3 Georgia,serif;color:#fff0d6;overflow-wrap:anywhere}
+.sosa-pair .anc-meta{margin-top:7px;font:400 .78rem/1.45 Georgia,serif;color:#f2e5cf;overflow-wrap:anywhere}
+.sosa-pair .anc-meta div+div{margin-top:3px}.sosa-pair .anc-note{font-size:.77rem;margin-top:6px;padding-top:6px}
+h3.gen{font-size:1.15rem;padding:7px 11px;margin:23px 0 9px}
+/* Mobile: two couple modules across, but father and mother stacked inside each. */
+@media(max-width:760px){
+.anc-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+.sosa-pair{padding:7px 6px;min-width:0}
+.sosa-pair-title{font-size:clamp(.62rem,2.1vw,.77rem);letter-spacing:0;line-height:1.35}
+.sosa-pair-members{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px;align-items:start}
+.sosa-pair .anc-card{padding:9px 8px;min-width:0}
+.sosa-pair .anc-name{font-size:clamp(.86rem,3.4vw,1.04rem);line-height:1.35;overflow-wrap:break-word}
+.sosa-pair .anc-meta{font-size:clamp(.75rem,2.8vw,.88rem);line-height:1.45}
+.sosa-pair .anc-sosa{font-size:.7rem}
+}
+}
+
+
+/* merged: stelmaszewscy-cards.css */
+/* Screen-only overrides for osoba-2.html. !important is needed because its inline stylesheet follows druk.css. */
+@media screen {
+body:has(.hero){background:radial-gradient(ellipse at 50% -10%,rgba(211,158,77,.14),transparent 45%),linear-gradient(145deg,#08111e,#14283c 55%,#0b1727)!important;color:#f4e9d5!important}
+body:has(.hero) .wrap{background:transparent!important}
+body:has(.hero) a{color:#f1c984!important}
+body:has(.hero) .back{background:#102136!important;color:#f0cf92!important;border-color:#9c8154!important}
+body:has(.hero) .prn{color:#f0cf92!important}
+body:has(.hero) .hero{background:radial-gradient(ellipse at center,rgba(218,173,97,.17),transparent 65%),linear-gradient(135deg,#20384d,#0d1e31)!important;border:1px solid #a88b5c!important;box-shadow:inset 0 0 0 5px #0d1d30,inset 0 0 0 6px #9d8255,0 18px 40px #060d18!important;padding:34px 18px!important;margin-top:22px!important}
+body:has(.hero) .hero::before{color:#e7c17f!important}
+body:has(.hero) .hero .eyebrow,body:has(.hero) .role,body:has(.hero) .mono{color:#e8c17d!important}
+body:has(.hero) .hero h1{color:#fff0d4!important;font-size:clamp(2rem,5vw,3.5rem)!important;text-shadow:0 4px 18px #050b14!important}
+body:has(.hero) .hero .dates,body:has(.hero) .person-dates{color:#f0c986!important}
+body:has(.hero) .hero p{color:#f2e3ca!important}
+body:has(.hero) .parents-links{background:#1c3045!important;border:1px solid #a58a58!important;color:#f5e6ce!important;box-shadow:0 8px 25px #060d18!important}
+body:has(.hero) .parents-links strong{color:#e8c17d!important}
+body:has(.hero) .panel{background:linear-gradient(140deg,#21384d,#12263b)!important;border:1px solid #a58a58!important;color:#f4e9d5!important;box-shadow:0 15px 35px #060d18!important}
+body:has(.hero) .panel::before{border-color:rgba(221,181,111,.28)!important}
+body:has(.hero) .panel h2,body:has(.hero) .panel h3{color:#f4d9a3!important;border-color:#9c8154!important}
+body:has(.hero) .person-name{color:#fff0d4!important}
+body:has(.hero) .story,body:has(.hero) .story p{color:#f3e5d1!important}
+body:has(.hero) .portrait,body:has(.hero) .portrait-fallback{background:#1a2d40!important;border-color:#d1ad70!important;color:#e8d5b4!important}
+body:has(.hero) .kids{background:#1b3045!important;border-left-color:#e3b971!important;color:#f4e7d2!important}
+body:has(.hero) .tree-card{background:linear-gradient(145deg,#263e52,#14283d)!important;border:1px solid #a58a58!important;border-left:4px solid #d7b275!important;color:#f5e8d5!important;box-shadow:0 8px 20px #060d18!important}
+body:has(.hero) .tree-card.unknown{opacity:1!important;background:#182a3d!important}
+body:has(.hero) .tree-card-name{color:#fff0d7!important}
+body:has(.hero) .tree-card-meta{color:#e9d9c2!important}
+body:has(.hero) .tree-card-num{background:#e7c17f!important;color:#122237!important}
+body:has(.hero) .tree-generation h3,body:has(.hero) .ancestor-heads div{color:#e7c17f!important}
+body:has(.hero) .ancestor-node{background:#20374b!important;color:#f4e7d3!important;border:1px solid #a58a58!important;box-shadow:0 5px 15px #060d18!important}
+body:has(.hero) .ancestor-node.empty{background:#11263a!important;opacity:.85!important}
+body:has(.hero) .ancestor-node .node-dates{color:#e7c17f!important}
+body:has(.hero) .ancestor-node .node-place{color:#e8d7bc!important;opacity:1!important}
+body:has(.hero) .ancestor-node .node-num{color:#e7c17f!important;opacity:1!important}
+body:has(.hero) .nav a{background:#20384c!important;border-color:#a58a58!important;color:#f1d29b!important}
+body:has(.hero) footer{color:#d9c6a7!important;border-color:#9c8154!important}
+}
+
+/* merged: osoba-2.css */
+@media screen {
+/* Karty dzieci Jana i Ewy: layout only. Shared colors are in royal-archive.css and stelmaszewscy-cards.css. */
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;line-height:1.6}
+.wrap{max-width:1080px;margin:auto;padding:24px 18px 60px}
+.back{font:.82rem 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;border-block:3px double var(--line);padding:8px 4px;display:block;text-decoration:none}
+.hero{text-align:center;padding:34px 12px 24px;border-bottom:1px solid var(--line)}
+.eyebrow,.role,.mono{font-family:'Courier New',monospace;text-transform:uppercase;letter-spacing:.12em}.eyebrow{font-size:.76rem}
+h1{font-variant:small-caps;font-size:clamp(2.2rem,7vw,4rem);line-height:1.1;margin:.2em 0}.dates{font:1rem 'Courier New',monospace}.hero p{max-width:68ch;margin:12px auto 0}
+.panel{padding:clamp(16px,3vw,28px);margin:22px 0;position:relative}.panel>*{position:relative}
+h2{font-variant:small-caps;font-size:1.65rem;margin:0 0 10px;border-bottom:1px solid var(--line);padding-bottom:5px}h3{font-variant:small-caps;margin:0 0 8px;font-size:1.25rem}
+.couple{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.person{min-width:0}.person-head{display:flex;gap:14px;align-items:flex-start}
+.portrait,.portrait-fallback{width:clamp(112px,20vw,190px);aspect-ratio:4/5;flex:none;padding:4px;object-fit:cover;object-position:center top}.portrait-fallback{display:grid;place-items:center;text-align:center;padding:12px;font:.75rem 'Courier New',monospace;border-style:dashed}
+.person-name{font-variant:small-caps;font-size:1.45rem;line-height:1.2;margin:2px 0 6px}.person-dates{font:.85rem 'Courier New',monospace}.story{margin-top:14px}.story p{margin:0 0 9px}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:18px 0}.kids{border-left:3px solid var(--gold);padding:9px 13px;margin-top:16px}.kids ul{margin:5px 0 0;padding-left:20px}
+.tree{margin-top:16px}.tree-generation{margin:14px 0 20px}.tree-generation h3{font:700 .8rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+.tree-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.tree-card{padding:11px 13px;min-width:0}.tree-card.unknown{border-style:dashed;border-left-style:solid}
+.tree-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.tree-card-name{font-weight:bold;font-size:1rem;line-height:1.3}
+.tree-card-num{flex-shrink:0;padding:1px 7px;border-radius:999px;font:700 .76rem 'Courier New',monospace}
+.tree-card-meta{margin-top:6px;font:.8rem 'Courier New',monospace;line-height:1.45}.tree-card-meta div{margin-top:2px}.tree-pair{display:grid;gap:6px}
+.tree-card-name-link,.ancestor-node a{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.ancestor-scroll{overflow-x:auto;padding:4px 4px 14px;touch-action:pan-x pan-y}.ancestor-heads,.ancestor-ped{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:8px 22px;min-width:800px}.ancestor-heads div{font:.75rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em}.ancestor-ped{grid-template-rows:repeat(8,minmax(64px,auto))}
+.ancestor-node{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:7px 22px 7px 10px;position:relative;font-size:.88rem}.ancestor-node b{display:block;line-height:1.25}.ancestor-node .node-dates{font:.76rem 'Courier New',monospace}.ancestor-node .node-place{font-size:.76rem}.ancestor-node .node-num{position:absolute;top:2px;right:6px;font:.65rem 'Courier New',monospace}.ancestor-node.empty{border-style:dashed;font-style:italic}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;font:.8rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.06em}.nav a{padding:8px 10px;border:1px solid var(--line);text-decoration:none}
+footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;border-top:3px double var(--line);padding-top:14px}.error{text-align:center;padding:55px 15px}
+.eyebrow a{text-decoration:none;border-bottom:1px dotted currentColor}
+.parents-links{display:flex;justify-content:center;align-items:center;gap:10px 22px;flex-wrap:wrap;margin:18px auto 0;padding:12px 16px;max-width:680px;text-align:center}.parents-links strong{font:700 .72rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em}.parents-links a{font-variant:small-caps;font-size:1.08rem;text-decoration-color:var(--gold);text-underline-offset:3px}
+@media(max-width:600px){.tree-grid{grid-template-columns:1fr;gap:10px}}
+@media(max-width:680px){.couple,.tree-level{grid-template-columns:1fr}.person-head{align-items:flex-start}.portrait,.portrait-fallback{width:116px}.panel{padding:17px 14px}}
+@media(max-width:390px){.person-head{display:block}.portrait,.portrait-fallback{display:block;margin:0 auto 12px;width:150px}.person-name,.person-dates{text-align:center}}
+@media print{body{background:#fff!important}.wrap{max-width:none;padding:0}.back,.nav{display:none!important}.panel,.tree-couple,.tree-root{box-shadow:none;break-inside:avoid}.portrait{box-shadow:none}}
+
 }

@@ -3,8 +3,10 @@
 <meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a1422"><title>Stelmaszewscy — Księga rodzinna</title>
 <meta name="description" content="Karty dzieci Jana i Ewy Stelmaszewskich oraz informacje o ich rodzinach.">
-<link rel="stylesheet" href="osoba-2.css?v=20261226-1">
-<link rel="stylesheet" href="druk.css?v=20261226-1">
+
+
+<link rel="stylesheet" href="royal-archive.css?v=20261227-3">
+<link rel="stylesheet" href="druk.css?v=20261227-3">
 </head><body><div class="wrap"><a class="back" href="rodzina.html?id=stelmaszewski#stel-tree">← Wróć do drzewa Stelmaszewskich</a><a href="#" class="prn" onclick="window.print();return false">Drukuj / zapisz PDF</a><div id="app" aria-live="polite"></div><footer>Księga rodzinna Stelmaszewskich · Karta rodzinna</footer></div>
 <script src="dane-2.js?v=20261215-1"></script><script>
 (function(){
@@ -17,7 +19,6 @@ function personBlock(p,label){var b=el("section","person");b.appendChild(el("div
 function personHref(name){var links={"Jan Medart Swiniarski":"osoba.html?id=jan-medard-swiniarski","Stanisława Kasprowicz":"osoba.html?id=stanislawa-kasprowicz"};return links[name]||""}
 function linkedName(name,cls){var href=personHref(name);if(!href)return el("span",cls,name);var a=el("a",cls,name);a.href=href;return a}
 function treeCard(p,num){var unknown=!p||!p.imie||/nieustalon|nieznan/i.test(p.imie),card=el("div","tree-card"+(unknown?" unknown":"")),top=el("div","tree-card-top");top.appendChild(linkedName(p&&p.imie||"Osoba nieustalona","tree-card-name"));top.appendChild(el("span","tree-card-num","#"+num));card.appendChild(top);if(p&&(p.daty||p.miejsce)){var meta=el("div","tree-card-meta");if(p.daty)meta.appendChild(el("div","",p.daty));if(p.miejsce)meta.appendChild(el("div","",p.miejsce));card.appendChild(meta)}return card}
-function treePairCards(pair,num){var wrap=el("div","tree-pair");wrap.appendChild(treeCard(pair.osoba||{},num));if(pair.malzonek)wrap.appendChild(treeCard(pair.malzonek,num+1));return wrap}
 function renderAncestors(data,root){
 var nodes={1:data.osoba||{}},pairs=(data.rodzice||[]).map(function(pair,i){return {pair:pair,index:i};}),generation=2;
 while(pairs.length){var next=[];pairs.forEach(function(entry){var pair=entry.pair||{},base=Math.pow(2,generation-1)+entry.index*2;nodes[base]=pair.osoba||{};nodes[base+1]=pair.malzonek||{};var parentPairs=pair.rodzice||[];parentPairs.forEach(function(parentPair,i){if(parentPair)next.push({pair:parentPair,index:entry.index*2+i});});});pairs=next;generation++;}
