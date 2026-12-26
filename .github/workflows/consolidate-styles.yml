@@ -17,7 +17,7 @@ jobs:
           from pathlib import Path
           import re
           parts=['royal-archive.css','family-contrast.css','ancestor-compact.css','stelmaszewscy-cards.css','osoba-2.css']
-          assert all(Path(p).exists() for p in parts)
+          assert all(Path(p).is_file() for p in parts)
           src={p:Path(p).read_text(encoding='utf-8') for p in parts}
           child=src['osoba-2.css']
           child=re.sub(r'@media print\s*\{[^{}]*\}', '',child)
@@ -27,17 +27,20 @@ jobs:
           Path('royal-archive.css').write_text(combined,encoding='utf-8')
           p=Path('druk.css');text=p.read_text(encoding='utf-8')
           text=re.sub(r'(?m)^@import url\([^\n]+\) screen;\n?','',text)
+          assert '@import' not in text
           p.write_text(text,encoding='utf-8')
           for p in Path('.').glob('*.html'):
               text=p.read_text(encoding='utf-8')
-              text=re.sub(r'<link\b[^>]*rel="stylesheet"[^>]*>','',text,flags=re.I)
-              assert '</head>' in text
-              text=text.replace('</head>','<link rel="stylesheet" href="royal-archive.css?v=20261227-2">\n<link rel="stylesheet" href="druk.css?v=20261227-2">\n</head>',1)
+              text=re.sub(r'<link\b[^>]*rel=["\']stylesheet["\'][^>]*>','',text,flags=re.I)
+              assert '</head>' in text,p
+              text=text.replace('</head>','<link rel="stylesheet" href="royal-archive.css?v=20261227-3">\n<link rel="stylesheet" href="druk.css?v=20261227-3">\n</head>',1)
               p.write_text(text,encoding='utf-8')
           p=Path('osoba-2.html');text=p.read_text(encoding='utf-8')
           if text.count('treePairCards(')==1:
-              text,n=re.subn(r'function treePairCards\(pair,num\)\{[^{}]*\}\n','',text)
-              assert n==1
+              start=text.index('function treePairCards(')
+              end=text.index('function renderAncestors(',start)
+              assert 0<end-start<1000
+              text=text[:start]+text[end:]
               p.write_text(text,encoding='utf-8')
           for p in parts[1:]: Path(p).unlink()
           assert len(list(Path('.').glob('*.css')))==2
