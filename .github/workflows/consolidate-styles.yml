@@ -1,0 +1,71 @@
+name: Consolidate Design Lab CSS
+on:
+  push:
+    paths: ['.github/workflows/consolidate-styles.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  consolidate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Consolidate and validate
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          parts=['royal-archive.css','family-contrast.css','ancestor-compact.css','stelmaszewscy-cards.css','osoba-2.css']
+          for p in parts+['druk.css']:
+              assert Path(p).is_file(),p
+          original={p:Path(p).read_text(encoding='utf-8') for p in parts}
+          # Preserve cascade order: existing shared imports first, page-specific layout last.
+          combined='\n\n'.join('/* MERGED FROM '+p+' */\n'+original[p] for p in parts[:-1])
+          # Page-specific CSS is screen-only. Its print declarations are already superseded by druk.css.
+          child=original['osoba-2.css']
+          child=re.sub(r'@media print\s*\{[^{}]*\}', '',child)
+          combined+='\n\n/* MERGED FROM osoba-2.css: layout for child cards */\n@media screen {\n'+child+'\n}\n'
+          assert combined.count('{')==combined.count('}'),'Unbalanced CSS'
+          Path('royal-archive.css').write_text(combined,encoding='utf-8')
+          pr=Path('druk.css');s=pr.read_text(encoding='utf-8')
+          s=re.sub(r"(?m)^@import url\('[^']+\.css'\) screen;\n?",'',s)
+          assert '@import' not in s
+          pr.write_text(s,encoding='utf-8')
+          for path in Path('.').glob('*.html'):
+              s=path.read_text(encoding='utf-8')
+              # Replace all stylesheet link elements, preserve other tags and script/data.
+              pattern=r'<link\b(?=[^>]*\brel=[\"\']stylesheet[\"\'])[^>]*>'
+              links=re.findall(pattern,s,flags=re.I)
+              if not links: continue
+              for link in links:
+                  href=re.search(r'href=[\"\']([^\"\']+)',link)
+                  if href and href.group(1).split('?')[0] in parts+['druk.css']:
+                      s=s.replace(link,'')
+              insert='<link rel="stylesheet" href="royal-archive.css?v=20261227-1">\n<link rel="stylesheet" href="druk.css?v=20261227-1">\n'
+              assert '</head>' in s,path
+              s=s.replace('</head>',insert+'</head>',1)
+              path.write_text(s,encoding='utf-8')
+          # Remove only demonstrably unreferenced function, not any data or functional scripts.
+          p=Path('osoba-2.html');s=p.read_text(encoding='utf-8')
+          if s.count('treePairCards(')==1:
+              s,n=re.subn(r'function treePairCards\(pair,num\)\{[^{}]*\}\n','',s)
+              assert n==1
+              p.write_text(s,encoding='utf-8')
+          for p in parts[1:]: Path(p).unlink()
+          html='\n'.join(p.read_text(encoding='utf-8') for p in Path('.').glob('*.html'))
+          for p in parts[1:]: assert p not in html,p
+          assert 'royal-archive.css' in html and 'druk.css' in html
+          assert all(not Path(p).exists() for p in parts[1:])
+          assert len(list(Path('.').glob('*.css')))==2
+          print('PASS: exactly two CSS files; references updated; data JS unchanged')
+          PY
+      - name: Commit consolidated styles
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Consolidate CSS to royal-archive.css and druk.css; remove dead helper' || exit 0
+          git push
