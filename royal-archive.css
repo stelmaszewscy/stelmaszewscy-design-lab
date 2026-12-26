@@ -1,0 +1,25 @@
+/* Royal Archive | Design Lab */
+@media screen {
+:root{--paper:#0b1422;--paper2:#192b3e;--ink:#f4e9d5;--red:#dfb66c;--gold:#d7ac60;--line:#92784f;--shadow:rgba(0,0,0,.36)}
+body{background:radial-gradient(ellipse at 80% 0%,#2b4055 0%,transparent 50%),linear-gradient(145deg,#0b1422,#122238 55%,#09131e);color:var(--ink)}
+body::after{opacity:.12;mix-blend-mode:screen}
+.wrap{max-width:1080px}
+.topbar{color:#e6c991;border-color:#9c8154}
+header{padding:64px 10px 45px;background:radial-gradient(ellipse at center,rgba(215,172,96,.13),transparent 70%)}
+header::before{content:'✦  ARCHIWUM RODZINNE  ✦';display:block;color:#d7ac60;font:700 .72rem 'Courier New',monospace;letter-spacing:.32em;margin-bottom:18px}
+h1{color:#fff0d6;text-shadow:0 8px 28px #050b15;font-weight:500;font-size:clamp(2.4rem,6vw,4.6rem)}
+.type{color:#e2c68e;border-right-color:#d7ac60}
+h2{color:#f1d8a6;border-bottom:1px solid #8b734c;padding-bottom:10px}
+h2::before{content:'✦ ';color:#d7ac60}
+.rule{background:linear-gradient(90deg,transparent,#b6975b,transparent) center/100% 1px no-repeat,radial-gradient(circle,#e6c37d 4px,transparent 5px) center/20px 14px no-repeat}
+.ticker{background:#1b2b3d;border-color:#8b734c;color:#e8d2a8;border-radius:6px}
+.stat,.card,.place-panel,.q-extra,.schemat-box{background:linear-gradient(150deg,#1d3045,#122136);border:1px solid #76684d;border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.stat{padding:20px 8px}.stat b{color:#e8c17d;font-family:Georgia,serif}.stat small{color:#e2d0b2}
+.card::before,.place-panel::before{display:none}.card:hover{transform:translateY(-5px);box-shadow:0 20px 36px rgba(0,0,0,.4);border-color:#e7c17f}.card .where,.card .dates,.place-period{color:#e8c17d}
+.search{background:#1b2b3d;border:1px solid #a58a58;border-radius:10px;color:#fff5e4;padding:16px}.search::placeholder{color:#c4c3c0}
+.btn{background:linear-gradient(135deg,#f1d49b,#bd904b);color:#0c1929;border:1px solid #eac17b;border-radius:8px;box-shadow:0 8px 20px #060d18}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #060d18}.btn.alt{background:#1b2b3d;color:#f3d9a8}
+.schemat-box>summary{background:#22374c;color:#f1d8a6}.sbox{background:#203449;color:#f8e7c9;border:1px solid #8b734c;box-shadow:0 5px 15px #08101d}.sbox small{color:#e8c17d}.sbox.adam{background:#b99455;color:#111b29}
+.map-box{border:1px solid #8b734c;border-radius:12px;box-shadow:0 14px 28px #050c17;overflow:hidden}.pin-num{background:#b99455;color:#101927}.pin-lbl{background:#142439;color:#f3dfb6}.place-panel{border-left:4px solid #d7ac60}.place-badge{background:#c79c58;color:#101927}.place-links a{color:#f0c77f;border-color:#f0c77f}
+.oak-btn,.oak-list a{background:#15283c;color:#f7dfae;border:1px solid #caa263;border-radius:6px}.quote{background:#1a2c40;border-left:4px solid #d7ac60;border-radius:0 10px 10px 0}footer{border-color:#8b734c;color:#dfcfb1}a{color:#f0c77f}
+@media(max-width:600px){.wrap{padding:16px 14px 48px}header{padding:42px 6px 30px}.card{padding:18px}}
+}
