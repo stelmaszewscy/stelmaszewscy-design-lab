@@ -1,5 +1,6 @@
 @import url('royal-archive.css') screen;
 @import url('family-contrast.css') screen;
+@import url('ancestor-compact.css') screen;
 /* Widok ekranowy: przycisk drukowania */
 @media screen{
   .prn{display:inline-block;margin-top:10px;font:700 .8rem "Courier New",monospace;letter-spacing:.06em;
@@ -38,7 +39,7 @@
   .sbox.adam{color:#000!important;font-size:12pt}
   a.sbox::after{display:none!important}
   .hero,.panel,.tree-generation,.tree-card,.ancestor-node{break-inside:avoid}
-  html,body{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+  html,body{width:100%!max-width:100%!important;min-width:0!important;margin:0!important}
   .wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
   .ancestor-scroll{display:block!important;width:100%!important;max-width:100%!important;overflow:visible!important;break-inside:auto!important;page-break-inside:auto!important}
   .ancestor-heads,.ancestor-ped{display:grid!important;width:100%!important;max-width:100%!important;min-width:0!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
