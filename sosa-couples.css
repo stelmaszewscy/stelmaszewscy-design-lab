@@ -1,0 +1,14 @@
+/* SOSA Couples: clear parental pairs, without altering ancestor data. */
+@media screen {
+.anc-grid[data-sosa-pairs='1']{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px;margin:14px 0 26px}
+.sosa-pair{min-width:0;background:linear-gradient(145deg,#22394d,#112538);border:1px solid #a88b59;border-radius:6px;box-shadow:0 9px 22px rgba(0,0,0,.27);overflow:hidden}
+.sosa-pair-title{font:700 .79rem/1.4 'Courier New',monospace;letter-spacing:.035em;color:#f3d39a;background:#2a4256;border-bottom:1px solid #8e7958;padding:9px 12px}
+.sosa-pair-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;position:relative}
+.sosa-pair-members::after{content:'∞';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#dcb66f;color:#142439;border-radius:50%;width:25px;height:25px;text-align:center;font:700 1.25rem/25px Georgia,serif;border:2px solid #162b3e;pointer-events:none;z-index:1}
+.sosa-pair .anc-card{min-width:0;min-height:112px;padding:13px 12px;border:0;border-radius:0;box-shadow:none;background:transparent;overflow-wrap:anywhere}
+.sosa-pair .anc-card+.anc-card{border-left:1px solid #9d8258;padding-left:18px}
+.sosa-pair .anc-top{gap:7px}.sosa-pair .anc-name{font-size:clamp(.9rem,1.4vw,1.06rem);line-height:1.35}.sosa-pair .anc-meta{font-size:.82rem;line-height:1.5}.sosa-pair .anc-sosa{font-size:.7rem;padding:2px 6px}
+.sosa-pair .sosa-missing{background:rgba(0,0,0,.13);border:0!important;color:#cfc6b7}.sosa-pair .sosa-missing .anc-name{display:block;margin-top:9px;font-weight:400;font-style:italic;color:#d1c7b8}
+.sosa-pair .anc-card.unknown{opacity:1;background:rgba(0,0,0,.1);border:0}
+@media(max-width:760px){.anc-grid[data-sosa-pairs='1']{grid-template-columns:1fr;gap:10px}.sosa-pair .anc-card{padding:11px 9px;min-height:95px}.sosa-pair .anc-card+.anc-card{padding-left:14px}.sosa-pair .anc-name{font-size:clamp(.88rem,3.5vw,1.04rem)}.sosa-pair .anc-meta{font-size:clamp(.74rem,2.9vw,.85rem)}.sosa-pair-title{padding:8px 10px}.sosa-pair-members::after{width:21px;height:21px;font-size:1rem;line-height:21px}}
+}
