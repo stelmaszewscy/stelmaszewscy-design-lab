@@ -1,0 +1,14 @@
+/* Compact later generations: never visually dominate the main pedigree. */
+@media screen {
+.anc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 11px;margin:10px 0 23px;align-items:stretch}
+.anc-card{min-width:0;min-height:0;padding:9px 10px 10px;background:linear-gradient(145deg,#22394d,#172c40);border:1px solid #a58a58;border-left:3px solid #d5ad6b;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.25);overflow-wrap:anywhere}
+.anc-card.unknown{background:#172a3d;border:1px dashed #847960;border-left:3px solid #8d887e}
+.anc-top{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px}
+.anc-right{gap:6px;display:inline-flex;align-items:center}
+.anc-sosa{padding:1px 5px;font:700 .69rem/1.4 'Courier New',monospace;border-radius:3px}
+.anc-name{font:700 clamp(.86rem,1.4vw,1.03rem)/1.3 Georgia,serif;color:#fff0d6;overflow-wrap:anywhere}
+.anc-meta{margin-top:6px;font:400 .77rem/1.45 Georgia,serif;color:#f2e5cf;overflow-wrap:anywhere}
+.anc-meta div+div{margin-top:2px}.anc-note{font-size:.77rem;margin-top:5px;padding-top:5px}
+h3.gen{font-size:1.15rem;padding:7px 11px;margin:23px 0 9px}
+@media(max-width:760px){.anc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.anc-card{padding:9px 8px}.anc-name{font-size:clamp(.86rem,3.5vw,1rem)}.anc-meta{font-size:clamp(.72rem,2.9vw,.82rem)}.anc-sosa{font-size:.68rem}}
+}
