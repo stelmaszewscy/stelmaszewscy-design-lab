@@ -1,14 +1,19 @@
-/* Compact later generations: never visually dominate the main pedigree. */
+/* Compact ancestor presentation; Sosa couples generated in osoba.html. */
 @media screen {
-.anc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 11px;margin:10px 0 23px;align-items:stretch}
-.anc-card{min-width:0;min-height:0;padding:9px 10px 10px;background:linear-gradient(145deg,#22394d,#172c40);border:1px solid #a58a58;border-left:3px solid #d5ad6b;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.25);overflow-wrap:anywhere}
-.anc-card.unknown{background:#172a3d;border:1px dashed #847960;border-left:3px solid #8d887e}
-.anc-top{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px}
-.anc-right{gap:6px;display:inline-flex;align-items:center}
-.anc-sosa{padding:1px 5px;font:700 .69rem/1.4 'Courier New',monospace;border-radius:3px}
-.anc-name{font:700 clamp(.86rem,1.4vw,1.03rem)/1.3 Georgia,serif;color:#fff0d6;overflow-wrap:anywhere}
-.anc-meta{margin-top:6px;font:400 .77rem/1.45 Georgia,serif;color:#f2e5cf;overflow-wrap:anywhere}
-.anc-meta div+div{margin-top:2px}.anc-note{font-size:.77rem;margin-top:5px;padding-top:5px}
+.anc-grid{display:grid;grid-template-columns:1fr!important;gap:12px;margin:12px 0 26px;align-items:stretch}
+.sosa-pair{display:block;min-width:0;background:linear-gradient(145deg,#22394d,#142638);border:1px solid #b49763;border-left:4px solid #dfb66c;border-radius:6px;padding:10px 12px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.sosa-pair-title{display:block;color:#f0cb86;font:700 .82rem/1.4 'Courier New',monospace;letter-spacing:.06em;margin:0 0 9px}
+.sosa-pair-members{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px;align-items:stretch}
+.sosa-pair .anc-card{min-width:0;min-height:0;margin:0;padding:10px 12px;background:#1b3044;border:1px solid #876f4c;border-radius:4px;box-shadow:none;overflow-wrap:anywhere}
+.sosa-pair .anc-card.sosa-father{border-left:3px solid #d7ac60}
+.sosa-pair .anc-card.sosa-mother{border-left:3px solid #8bb8c1}
+.sosa-pair .anc-card.unknown,.sosa-pair .anc-card.sosa-missing{background:#17293a;border-style:dashed;opacity:.85}
+.sosa-pair .anc-top{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:5px}
+.sosa-pair .anc-right{display:inline-flex;align-items:center;gap:6px}
+.sosa-pair .anc-sosa{padding:2px 6px;font:700 .72rem/1.4 'Courier New',monospace;border-radius:3px;background:#e4bd77;color:#142439}
+.sosa-pair .anc-name{display:block;font:700 clamp(.95rem,1.65vw,1.12rem)/1.3 Georgia,serif;color:#fff0d6;overflow-wrap:anywhere}
+.sosa-pair .anc-meta{margin-top:7px;font:400 .83rem/1.45 Georgia,serif;color:#f2e5cf;overflow-wrap:anywhere}
+.sosa-pair .anc-meta div+div{margin-top:3px}.sosa-pair .anc-note{font-size:.8rem;margin-top:6px;padding-top:6px}
 h3.gen{font-size:1.15rem;padding:7px 11px;margin:23px 0 9px}
-@media(max-width:760px){.anc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.anc-card{padding:9px 8px}.anc-name{font-size:clamp(.86rem,3.5vw,1rem)}.anc-meta{font-size:clamp(.72rem,2.9vw,.82rem)}.anc-sosa{font-size:.68rem}}
+@media(max-width:760px){.anc-grid{grid-template-columns:1fr!important;gap:9px}.sosa-pair{padding:7px}.sosa-pair-members{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}.sosa-pair .anc-card{padding:8px 7px}.sosa-pair .anc-name{font-size:clamp(.82rem,3.4vw,1rem)}.sosa-pair .anc-meta{font-size:clamp(.7rem,2.7vw,.8rem)}.sosa-pair .anc-sosa{font-size:.67rem}}
 }
