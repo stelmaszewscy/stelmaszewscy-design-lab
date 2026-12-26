@@ -1,3 +1,4 @@
+@import url('royal-archive.css') screen;
 /* Widok ekranowy: przycisk drukowania */
 @media screen{
   .prn{display:inline-block;margin-top:10px;font:700 .8rem "Courier New",monospace;letter-spacing:.06em;
@@ -17,13 +18,11 @@
   h2{font-size:15pt;margin:18px 0 6px}
   .card,.stat,.p,ol.chain>li,.sib li,.gl li,.panel,.sbox{break-inside:avoid}
   .card,ol.chain>li,.stat,.panel{background:#fff!important;border:1px solid #888!important}
-  /* tablica przodków mieści się na stronie */
   .scroll{overflow:visible!important;padding:0!important}
   .heads,.ped{min-width:0!important;gap:3px 8px!important}
   .p{background:#fff!important;border:1px solid #777!important;font-size:8.5pt;padding:2px 16px 2px 6px}
   .p.empty{border-style:dashed!important}
   .p-foto{max-height:42mm;width:auto}
-  /* strona osoby: karty dalszych pokoleń */
   .scroll{break-inside:avoid}
   .heads{break-after:avoid}
   .anc-grid{grid-template-columns:repeat(3,1fr)!important;gap:5px!important}
@@ -33,15 +32,11 @@
   .anc-sosa{background:#fff!important;color:#000!important;border:1px solid #000;font-size:7pt}
   .anc-note{font-size:8pt}
   .sib li{border-bottom:1px solid #ccc!important}
-  /* schemat */
   .schemat{break-inside:avoid;margin:6px 0 12px}
   .sbox{background:#fff!important;border:1px solid #555!important}
   .sbox.adam{color:#000!important;font-size:12pt}
   a.sbox::after{display:none!important}
-
-  /* Karty Stelmaszewskich (osoba-2.html) */
   .hero,.panel,.tree-generation,.tree-card,.ancestor-node{break-inside:avoid}
-  /* Stabilizacja wydruku także w mobilnym Safari/Chrome */
   html,body{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
   .wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
   .ancestor-scroll{display:block!important;width:100%!important;max-width:100%!important;overflow:visible!important;break-inside:auto!important;page-break-inside:auto!important}
