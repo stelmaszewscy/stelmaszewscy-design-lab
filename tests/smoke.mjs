@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 const base = "http://127.0.0.1:4173";
 const pages = [
   { name: "strona główna", path: "/index.html", ready: "#grid a.card", min: 1, expectedSchemeNodes: 15, expectedSchemeLinks: 8 },
-  { name: "karta osoby", path: "/osoba.html?id=jan-stelmaszewski", ready: "#app .ped .p", min: 15 },
+  { name: "karta osoby", path: "/osoba.html?id=jan-stelmaszewski", ready: "#app .ped .p", min: 15, expectedTopola: true },
   { name: "karta dziecka", path: "/osoba-2.html?id=agnieszka-stelmaszewska", ready: "#app .hero h1", min: 1, expectedFallbacks: 2 },
   { name: "drzewo rodziny", path: "/rodzina.html?id=stelmaszewski", ready: "#app ol.chain > li", min: 1 },
   { name: "źródła", path: "/zrodla.html", ready: "#legend .lg", min: 3 },
@@ -32,6 +32,34 @@ try {
       try {
         await page.goto(base + item.path, { waitUntil: "networkidle", timeout: 30000 });
         await page.waitForSelector(item.ready, { timeout: 15000 });
+        if (item.expectedTopola) {
+          await page.waitForFunction(() => {
+            const status = document.querySelector("#gedcom-viewer .gedcom-status");
+            return status && status.textContent.includes("osób widocznych");
+          }, null, { timeout: 30000 });
+          const childrenExpanders = page.locator("#gedcom-viewer .expander[data-state='plus'][data-slot='children']");
+          if (await childrenExpanders.count() < 1) {
+            errors.push("Topola: brak zwiniętych gałęzi dzieci w widoku przodków");
+          } else {
+            const expander = childrenExpanders.first();
+            const key = await expander.getAttribute("data-expander-key");
+            const beforeCount = await page.locator("#gedcom-viewer .person-region").count();
+            await expander.click();
+            await page.waitForFunction(({ key, beforeCount }) => {
+              const control = [...document.querySelectorAll("#gedcom-viewer .expander")]
+                .find(node => node.getAttribute("data-expander-key") === key);
+              return control && control.getAttribute("data-state") === "minus" &&
+                document.querySelectorAll("#gedcom-viewer .person-region").length > beforeCount;
+            }, { key, beforeCount }, { timeout: 10000 });
+            await page.locator("#gedcom-viewer .expander[data-expander-key]").evaluateAll((nodes, targetKey) => {
+              const control = nodes.find(node => node.getAttribute("data-expander-key") === targetKey);
+              if (control) control.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+            }, key);
+            await page.waitForFunction(beforeCount => {
+              return document.querySelectorAll("#gedcom-viewer .person-region").length === beforeCount;
+            }, beforeCount, { timeout: 10000 });
+          }
+        }
         if (item.expectedSchemeNodes) await page.locator("#schematBox").evaluate(box => { box.open = true; });
         if (item.expectedFallbacks) {
           await page.waitForFunction(count => document.querySelectorAll(".portrait-fallback").length >= count, item.expectedFallbacks);
