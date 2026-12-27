@@ -105,3 +105,17 @@ footer{margin-top:18px;font-size:9pt}footer::after{content:' \00B7  Adam Stelmas
 }
 
 @media print { details.todo { display:none !important; } }
+
+
+/* Interaktywne drzewo GEDCOM/Topola nie należy do wydruku. */
+@media print {
+  #gedcom-viewer,
+  .gedcom-section,
+  .gedcom-toolbar,
+  .gedcom-modes,
+  .gedcom-viewport,
+  .gedcom-detail,
+  .gedcom-status {
+    display: none !important;
+  }
+}
