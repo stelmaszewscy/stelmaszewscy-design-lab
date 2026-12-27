@@ -292,7 +292,7 @@
       });
       previousPositions = nextPositions;
       status.textContent = ids.length + " osób widocznych · " + Object.keys(data.individuals).length + " osób w pliku · " + Object.keys(data.families).length + " rodzin · kliknij +/−, aby rozwijać gałęzie";
-      fit();
+      if (!preserveView) fit();
     }
     var pointers = {}, drag = null, pinch = null;
     function pointerList() { return Object.keys(pointers).map(function (k) { return pointers[k]; }); }
