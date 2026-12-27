@@ -208,11 +208,42 @@
       status.textContent = ids.length + " osób widocznych · " + Object.keys(data.individuals).length + " osób w pliku · " + Object.keys(data.families).length + " rodzin";
       fit();
     }
-    var drag = null;
-    viewport.addEventListener("pointerdown", function (e) { if (e.target.closest && e.target.closest(".gedcom-node")) return; drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty }; viewport.setPointerCapture(e.pointerId); });
-    viewport.addEventListener("pointermove", function (e) { if (!drag) return; tx = drag.tx + e.clientX - drag.x; ty = drag.ty + e.clientY - drag.y; transform(); });
-    viewport.addEventListener("pointerup", function () { drag = null; });
-    viewport.addEventListener("pointercancel", function () { drag = null; });
+    var pointers = {}, drag = null, pinch = null;
+    function pointerList() { return Object.keys(pointers).map(function (k) { return pointers[k]; }); }
+    function distance(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy); }
+    viewport.addEventListener("pointerdown", function (e) {
+      if (e.target.closest && e.target.closest(".gedcom-node")) return;
+      viewport.setPointerCapture(e.pointerId);
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var pts = pointerList();
+      if (pts.length === 1) drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+      if (pts.length === 2) {
+        var rect = viewport.getBoundingClientRect(), cx = (pts[0].x + pts[1].x) / 2 - rect.left, cy = (pts[0].y + pts[1].y) / 2 - rect.top;
+        pinch = { distance: Math.max(1, distance(pts[0], pts[1])), scale: scale, worldX: (cx - tx) / scale, worldY: (cy - ty) / scale, rect: rect };
+        drag = null;
+      }
+    });
+    viewport.addEventListener("pointermove", function (e) {
+      if (!pointers[e.pointerId]) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var pts = pointerList();
+      if (pts.length >= 2 && pinch) {
+        var rect = viewport.getBoundingClientRect(), cx = (pts[0].x + pts[1].x) / 2 - rect.left, cy = (pts[0].y + pts[1].y) / 2 - rect.top;
+        scale = Math.max(.25, Math.min(3, pinch.scale * distance(pts[0], pts[1]) / pinch.distance));
+        tx = cx - pinch.worldX * scale; ty = cy - pinch.worldY * scale; transform();
+      } else if (pts.length === 1 && drag) {
+        tx = drag.tx + e.clientX - drag.x; ty = drag.ty + e.clientY - drag.y; transform();
+      }
+    });
+    function endPointer(e) {
+      delete pointers[e.pointerId];
+      var pts = pointerList();
+      if (pts.length < 2) pinch = null;
+      if (pts.length === 1) drag = { x: pts[0].x, y: pts[0].y, tx: tx, ty: ty };
+      else drag = null;
+    }
+    viewport.addEventListener("pointerup", endPointer);
+    viewport.addEventListener("pointercancel", endPointer);
     viewport.addEventListener("wheel", function (e) { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.1 : .9); }, { passive: false });
     fetch(opts.file).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
       .then(function (text) {
