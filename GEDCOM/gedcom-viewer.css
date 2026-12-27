@@ -77,3 +77,94 @@
 @media(prefers-reduced-motion:reduce){
   .gedcom-edge.family,.gedcom-edge.spouse{transition:none!important;}
 }
+
+
+/* Karta GEDCOM — dopasowanie do motywu Royal Archive strony. */
+.gedcom-section{
+  position:relative;
+  color:var(--ink,#2b1d12);
+  background:var(--paper2,#dccba5);
+  border:2px solid var(--line,#6b4f2a);
+  box-shadow:5px 5px 0 var(--shadow,rgba(40,25,10,.35));
+}
+.gedcom-section::before{
+  content:"";
+  position:absolute;
+  inset:5px;
+  border:1px dashed var(--line,#6b4f2a);
+  opacity:.45;
+  pointer-events:none;
+}
+.gedcom-heading,.gedcom-toolbar,.gedcom-modes,.gedcom-viewport,.gedcom-detail,.gedcom-status{
+  position:relative;
+}
+.gedcom-heading h2{
+  color:var(--ink,#2b1d12);
+  border-bottom:1px solid var(--line,#6b4f2a);
+  padding-bottom:5px;
+  font-variant:small-caps;
+}
+.gedcom-subtitle{color:var(--red,#8b1e1e);}
+.gedcom-button,.gedcom-mode{
+  color:var(--ink,#2b1d12);
+  background:var(--paper,#e9dcc0);
+  border:1px solid var(--line,#6b4f2a);
+  box-shadow:2px 2px 0 var(--shadow,rgba(40,25,10,.25));
+  transition:background .16s ease,color .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+.gedcom-button:hover,.gedcom-mode:hover,.gedcom-mode.active{
+  color:var(--paper,#e9dcc0);
+  background:var(--ink,#2b1d12);
+  border-color:var(--ink,#2b1d12);
+  box-shadow:2px 2px 0 var(--red,#8b1e1e);
+}
+.gedcom-button:active,.gedcom-mode:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--red,#8b1e1e);}
+.gedcom-viewport{
+  border:1px solid var(--line,#6b4f2a);
+  background:
+    radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.28),transparent 58%),
+    repeating-linear-gradient(0deg,rgba(43,29,18,.025) 0 1px,transparent 1px 4px),
+    var(--paper,#e9dcc0);
+  box-shadow:inset 0 0 0 4px rgba(107,79,42,.07);
+}
+.gedcom-edge.family{stroke:var(--line,#6b4f2a);opacity:.88;}
+.gedcom-edge.spouse{stroke:var(--red,#8b1e1e);}
+.gedcom-card{
+  fill:var(--paper2,#dccba5);
+  stroke:var(--line,#6b4f2a);
+  stroke-width:1.5;
+  filter:drop-shadow(2px 3px 0 rgba(43,29,18,.2));
+}
+.gedcom-node.root .gedcom-card{
+  fill:var(--ink,#2b1d12);
+  stroke:var(--red,#8b1e1e);
+  stroke-width:2.5;
+}
+.gedcom-name{fill:var(--ink,#2b1d12);}
+.gedcom-meta{fill:var(--red,#8b1e1e);}
+.gedcom-place{fill:var(--line,#6b4f2a);}
+.gedcom-node.root .gedcom-name{fill:var(--paper,#e9dcc0);}
+.gedcom-node.root .gedcom-meta,.gedcom-node.root .gedcom-place{fill:var(--gold,#a97c20);}
+.gedcom-node:focus .gedcom-card,.gedcom-node:hover .gedcom-card{
+  stroke:var(--red,#8b1e1e);
+  stroke-width:2.8;
+}
+.gedcom-expander circle{fill:var(--red,#8b1e1e);stroke:var(--paper,#e9dcc0);}
+.gedcom-expander:hover circle,.gedcom-expander:focus circle{fill:var(--gold,#a97c20);stroke:var(--ink,#2b1d12);}
+.gedcom-expander.collapsed circle{fill:#2f684d;}
+.gedcom-detail{
+  color:var(--ink,#2b1d12);
+  background:rgba(220,203,165,.72);
+  border:1px solid var(--line,#6b4f2a);
+  border-left:5px solid var(--red,#8b1e1e);
+  box-shadow:3px 3px 0 var(--shadow,rgba(40,25,10,.2));
+}
+.gedcom-detail h3{color:var(--ink,#2b1d12);font-variant:small-caps;}
+.gedcom-person-link{color:var(--red,#8b1e1e);}
+.gedcom-person-link:hover{color:var(--ink,#2b1d12);}
+.gedcom-status{color:var(--line,#6b4f2a);}
+.gedcom-status.error{color:var(--red,#8b1e1e);}
+.gedcom-section:fullscreen{background:var(--paper,#e9dcc0);}
+@media(prefers-reduced-motion:reduce){
+  .gedcom-button,.gedcom-mode{transition:none!important;}
+}
