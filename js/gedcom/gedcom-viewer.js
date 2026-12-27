@@ -167,7 +167,8 @@
     }
     function showDetails(p) {
       detail.innerHTML = "";
-      detail.appendChild(html("h3", "", p.name));
+      var privateRecord = opts.hideUndeceased !== false && !p.deceased;
+      detail.appendChild(html("h3", "", privateRecord ? "Osoba prywatna" : p.name));
       var lines = [];
       if (p.deceased) {
         if (p.birth && p.birth.date) lines.push(["Urodzenie", p.birth.date + (p.birth.place ? " · " + p.birth.place : "")]);
@@ -196,9 +197,11 @@
         world.appendChild(line);
       });
       ids.forEach(function (id) {
-        var n = view.nodes[id], p = n.person, g = svgEl("g", { class: "gedcom-node" + (id === rootId ? " root" : ""), transform: "translate(" + n.x + " " + n.y + ")", tabindex: "0", role: "button", "aria-label": p.name });
+        var n = view.nodes[id], p = n.person, g = svgEl("g", { class: "gedcom-node" + (id === rootId ? " root" : ""), transform: "translate(" + n.x + " " + n.y + ")", tabindex: "0", role: "button", "aria-label": (opts.hideUndeceased !== false && !p.deceased) ? "Osoba prywatna" : p.name });
         g.appendChild(svgEl("rect", { x: -91, y: -35, width: 182, height: 70, rx: 4, class: "gedcom-card" }));
-        g.appendChild(svgEl("text", { x: 0, y: -5, class: "gedcom-name" }, p.name.length > 25 ? p.name.slice(0, 23) + "…" : p.name));
+        var privateRecord = opts.hideUndeceased !== false && !p.deceased;
+        var displayName = privateRecord ? "Osoba prywatna" : p.name;
+        g.appendChild(svgEl("text", { x: 0, y: -5, class: "gedcom-name" }, displayName.length > 25 ? displayName.slice(0, 23) + "…" : displayName));
         var meta = p.deceased ? [dateLabel(p.birth), dateLabel(p.death)].filter(Boolean).join(" – ") : "dane prywatne / nieustalone";
         g.appendChild(svgEl("text", { x: 0, y: 17, class: "gedcom-meta" }, meta));
         g.addEventListener("click", function (ev) { ev.stopPropagation(); showDetails(p); });
