@@ -343,6 +343,7 @@
             if (!family) return;
             // A descendant-family expander is shown once, on the first
             // available parent card, not duplicated on both spouses.
+            if (side === "down" && family.children && family.children.indexOf(rootId) >= 0) return;
             if (side === "down" && family.husband && view.nodes[family.husband] && family.husband !== id) return;
             var key = familyId + "|" + side, folded = !!collapsed[key];
             var offset = (familyIndex - (familyIds.length - 1) / 2) * 28;
