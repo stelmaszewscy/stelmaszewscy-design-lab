@@ -1052,3 +1052,26 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
     font-size: .6rem !important;
   }
 }
+
+
+/* Ostatnie szlify rozdziału: złoty tytuł i czytelny przycisk w każdym stanie. */
+@media screen {
+  .stel-section .stel-chapter h2 {
+    color: #d7b36a !important;
+    text-shadow: 0 1px 8px rgba(0,0,0,.24) !important;
+  }
+  .stel-section .stel-chapter-link,
+  .stel-section .stel-chapter-link:link,
+  .stel-section .stel-chapter-link:visited {
+    color: #f7e6bd !important;
+    background: #14283c !important;
+    border: 1px solid #c09a55 !important;
+    text-decoration: none !important;
+    box-shadow: 2px 2px 0 #9c793d !important;
+  }
+  .stel-section .stel-chapter-link:hover,
+  .stel-section .stel-chapter-link:focus-visible {
+    color: #fff3d6 !important;
+    background: #8b1e1e !important;
+  }
+}
