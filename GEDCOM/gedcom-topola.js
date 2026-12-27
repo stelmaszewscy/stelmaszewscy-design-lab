@@ -231,12 +231,12 @@
   }
   function setMode(mode) {
     if (!modeSpecs[mode] || mode === currentMode) return;
-    svg.style.visibility = "hidden";
+    section.classList.add("gedcom-is-loading");
     applyMode(mode, true);
     var activeMode = mode;
     Promise.resolve().then(function () {
       requestAnimationFrame(function () {
-        if (activeMode === currentMode) svg.style.visibility = "";
+        if (activeMode === currentMode) section.classList.remove("gedcom-is-loading");
       });
     });
   }
@@ -429,7 +429,7 @@
       var rect = viewport.getBoundingClientRect();
       svg.setAttribute("viewBox", "0 0 " + Math.max(1, rect.width) + " " + Math.max(1, rect.height));
       fit();
-      svg.style.visibility = "";
+      section.classList.remove("gedcom-is-loading");
       Object.keys(modeButtons).forEach(function (key) { modeButtons[key].disabled = false; });
     });
   }).catch(fail);
