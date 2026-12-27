@@ -15,18 +15,25 @@
     return el;
   }
   function dateLabel(e) { return e && e.date ? e.date : ""; }
-  function buildView(data, rootId, mode, depth) {
+  function buildView(data, rootId, mode, depth, collapsed) {
     var people = data.individuals, families = data.families, nodes = {}, edges = [], spouseKeys = {};
+    function isCollapsed(id, side) { return !!collapsed[id + "|" + side]; }
     function add(id, gen) {
-      if (!people[id]) return null;
+      if (!id || !people[id]) return null;
       if (!nodes[id]) nodes[id] = { person: people[id], gen: gen };
       else if (Math.abs(gen) < Math.abs(nodes[id].gen)) nodes[id].gen = gen;
       return nodes[id];
     }
     function edge(a, b, type) {
-      if (!a || !b || a === b) return;
+      if (!a || !b || a === b || !nodes[a] || !nodes[b]) return;
       var key = [a, b, type].join("|");
       if (!edges.some(function (e) { return e.key === key; })) edges.push({ a: a, b: b, type: type, key: key });
+    }
+    function spouse(a, b, gen) {
+      if (!a || !b || a === b || !people[a] || !people[b]) return;
+      add(b, gen);
+      var key = [a, b].sort().join("|");
+      if (!spouseKeys[key]) { spouseKeys[key] = true; edge(a, b, "spouse"); }
     }
     add(rootId, 0);
     if (mode === "ancestors" || mode === "all") {
@@ -34,13 +41,14 @@
       for (var level = 1; level <= depth; level++) {
         var next = [];
         frontier.forEach(function (id) {
+          if (isCollapsed(id, "up")) return;
           var p = people[id];
           (p ? p.famc : []).forEach(function (fid) {
             var f = families[fid]; if (!f) return;
             [f.husband, f.wife].forEach(function (pid) {
               if (pid && people[pid]) { add(pid, -level); edge(pid, id, "parent"); next.push(pid); }
             });
-            f.children.forEach(function (cid) { if (people[cid]) add(cid, 1-level); });
+            if (f.husband && f.wife) spouse(f.husband, f.wife, -level);
           });
         });
         frontier = Array.from(new Set(next));
@@ -51,58 +59,85 @@
       for (var d = 1; d <= depth; d++) {
         var dn = [];
         down.forEach(function (id) {
+          if (isCollapsed(id, "down")) return;
           var p = people[id];
           (p ? p.fams : []).forEach(function (fid) {
             var f = families[fid]; if (!f) return;
-            [f.husband, f.wife].forEach(function (pid) {
-              if (pid && pid !== id && people[pid]) {
-                add(pid, d - 1);
-                var sk = [id, pid].sort().join("|");
-                if (!spouseKeys[sk]) { spouseKeys[sk] = true; edge(id, pid, "spouse"); }
-              }
-            });
+            if (f.husband && f.wife) spouse(f.husband, f.wife, d - 1);
             f.children.forEach(function (cid) {
-              if (people[cid]) { add(cid, d); edge(id, cid, "parent"); if (f.husband) edge(f.husband, cid, "parent"); if (f.wife) edge(f.wife, cid, "parent"); dn.push(cid); }
+              if (!people[cid]) return;
+              add(cid, d);
+              if (f.husband) edge(f.husband, cid, "parent");
+              if (f.wife) edge(f.wife, cid, "parent");
+              if (!f.husband && !f.wife) edge(id, cid, "parent");
+              dn.push(cid);
             });
           });
         });
         down = Array.from(new Set(dn));
       }
     }
-    // Always include the central person's siblings in the initial view.
+    // Show the root's parents and siblings as one family group.
     var root = people[rootId];
-    (root ? root.famc : []).forEach(function (fid) {
-      var f = families[fid]; if (!f) return;
-      f.children.forEach(function (cid) {
-        if (cid !== rootId && people[cid]) { add(cid, 0); edge(rootId, cid, "sibling"); }
-      });
-      [f.husband, f.wife].forEach(function (pid) { if (pid && people[pid]) add(pid, -1); });
-    });
-    // Include spouses attached to visible ancestors/descendants where their family is already represented.
-    Object.keys(nodes).slice().forEach(function (id) {
-      var p = people[id];
-      (p.fams || []).forEach(function (fid) {
+    if ((mode === "ancestors" || mode === "all") && root && !isCollapsed(rootId, "up")) {
+      (root.famc || []).forEach(function (fid) {
         var f = families[fid]; if (!f) return;
-        var mate = f.husband === id ? f.wife : f.husband;
-        if (mate && people[mate] && (id === rootId || nodes[id].gen !== 0)) {
-          var gen = nodes[id].gen;
-          add(mate, gen);
-          var sk = [id, mate].sort().join("|");
-          if (!spouseKeys[sk]) { spouseKeys[sk] = true; edge(id, mate, "spouse"); }
-        }
+        [f.husband, f.wife].forEach(function (pid) {
+          if (pid && people[pid]) { add(pid, -1); edge(pid, rootId, "parent"); }
+        });
+        f.children.forEach(function (cid) {
+          if (cid !== rootId && people[cid]) { add(cid, 0); edge(rootId, cid, "sibling"); }
+        });
       });
+    }
+    // Include partners of visible people only when their family is in the active direction.
+    Object.keys(nodes).slice().forEach(function (id) {
+      var p = people[id], gen = nodes[id].gen;
+      if (mode === "descendants" || mode === "all") {
+        (p.fams || []).forEach(function (fid) {
+          var f = families[fid]; if (!f) return;
+          spouse(id, f.husband === id ? f.wife : f.husband, gen);
+        });
+      }
+      if ((mode === "ancestors" || mode === "all") && gen < 0) {
+        (p.famc || []).forEach(function (fid) {
+          var f = families[fid]; if (f && f.husband && f.wife) spouse(f.husband, f.wife, gen);
+        });
+      }
     });
-    // Keep only edges whose endpoints are visible.
     edges = edges.filter(function (e) { return nodes[e.a] && nodes[e.b]; });
     var generations = {};
-    Object.keys(nodes).forEach(function (id) { var g = nodes[id].gen; (generations[g] || (generations[g] = [])).push(id); });
-    Object.keys(generations).forEach(function (g) {
-      generations[g].sort(function (a, b) { return nodes[a].person.name.localeCompare(nodes[b].person.name, "pl"); });
-      var arr = generations[g], rootIndex = arr.indexOf(rootId);
+    Object.keys(nodes).forEach(function (id) {
+      var g = nodes[id].gen;
+      (generations[g] || (generations[g] = [])).push(id);
+    });
+    var levels = Object.keys(generations).map(Number).sort(function (a, b) { return a - b; });
+    levels.forEach(function (g) {
+      var arr = generations[g];
+      arr.sort(function (a, b) {
+        var pa = nodes[a].person, pb = nodes[b].person;
+        return pa.name.localeCompare(pb.name, "pl");
+      });
+      // Keep related branches adjacent by ordering each generation around its parents.
+      if (g !== Math.min.apply(null, levels)) {
+        var previous = generations[g - 1] || [];
+        var previousOrder = {};
+        previous.forEach(function (id, i) { previousOrder[id] = i; });
+        function barycenter(id) {
+          var linked = edges.filter(function (e) {
+            return e.type === "parent" && e.b === id && nodes[e.a] && nodes[e.a].gen === g - 1;
+          }).map(function (e) { return previousOrder[e.a]; }).filter(function (x) { return x !== undefined; });
+          return linked.length ? linked.reduce(function (a, b) { return a + b; }, 0) / linked.length : 999999;
+        }
+        arr.sort(function (a, b) {
+          var diff = barycenter(a) - barycenter(b);
+          return diff || nodes[a].person.name.localeCompare(nodes[b].person.name, "pl");
+        });
+      }
+      var rootIndex = g === 0 ? arr.indexOf(rootId) : -1;
       arr.forEach(function (id, i) {
-        var offset = Number(g) === 0 && rootIndex >= 0 ? i - rootIndex : i - (arr.length - 1) / 2;
-        nodes[id].x = offset * 260;
-        nodes[id].y = Number(g) * 170;
+        nodes[id].x = (rootIndex >= 0 ? i - rootIndex : i - (arr.length - 1) / 2) * 280;
+        nodes[id].y = g * 190;
       });
     });
     return { nodes: nodes, edges: edges };
@@ -145,6 +180,7 @@
     section.appendChild(viewport); section.appendChild(detail); section.appendChild(status);
     host.appendChild(section);
     var data = null, mode = "ancestors", view = null, scale = 1, tx = 0, ty = 0, bounds = null, rootId = opts.root;
+    var collapsed = {}, previousPositions = {};
     function transform() { world.setAttribute("transform", "translate(" + tx + " " + ty + ") scale(" + scale + ")"); }
     function zoomAt(factor) { scale = Math.max(.25, Math.min(3, scale * factor)); transform(); }
     function centerRoot() {
@@ -184,31 +220,77 @@
       if (card) { var a = html("a", "gedcom-person-link", "Otwórz kartę osoby →"); a.href = "osoba.html?id=" + encodeURIComponent(card.id); detail.appendChild(a); }
     }
     function draw() {
-      view = buildView(data, rootId, mode, 4);
+      view = buildView(data, rootId, mode, 4, collapsed);
       world.innerHTML = "";
       var ids = Object.keys(view.nodes);
       if (!ids.length) { status.textContent = "Brak osób do wyświetlenia."; return; }
       var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-      ids.forEach(function (id) { var n = view.nodes[id]; minX = Math.min(minX, n.x - 115); maxX = Math.max(maxX, n.x + 115); minY = Math.min(minY, n.y - 48); maxY = Math.max(maxY, n.y + 48); });
+      ids.forEach(function (id) {
+        var n = view.nodes[id];
+        minX = Math.min(minX, n.x - 132); maxX = Math.max(maxX, n.x + 132);
+        minY = Math.min(minY, n.y - 72); maxY = Math.max(maxY, n.y + 72);
+      });
       bounds = { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
       view.edges.forEach(function (e) {
-        var a = view.nodes[e.a], b = view.nodes[e.b];
-        var line = svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "gedcom-edge " + e.type });
-        world.appendChild(line);
+        var a = view.nodes[e.a], b = view.nodes[e.b], d;
+        if (e.type === "spouse") {
+          d = "M " + (a.x + 108) + " " + a.y + " C " + (a.x + 145) + " " + a.y + ", " + (b.x - 145) + " " + b.y + ", " + (b.x - 108) + " " + b.y;
+        } else if (e.type === "sibling") {
+          d = "M " + a.x + " " + (a.y + 44) + " C " + a.x + " " + (a.y + 110) + ", " + b.x + " " + (b.y + 110) + ", " + b.x + " " + (b.y + 44);
+        } else {
+          var sy = a.y + 48, ey = b.y - 48, mid = (sy + ey) / 2;
+          d = "M " + a.x + " " + sy + " C " + a.x + " " + mid + ", " + b.x + " " + mid + ", " + b.x + " " + ey;
+        }
+        world.appendChild(svgEl("path", { d: d, class: "gedcom-edge " + e.type }));
       });
+      var nextPositions = {};
       ids.forEach(function (id) {
-        var n = view.nodes[id], p = n.person, g = svgEl("g", { class: "gedcom-node" + (id === rootId ? " root" : ""), transform: "translate(" + n.x + " " + n.y + ")", tabindex: "0", role: "button", "aria-label": (opts.hideUndeceased !== false && !p.deceased) ? "Osoba prywatna" : p.name });
-        g.appendChild(svgEl("rect", { x: -108, y: -42, width: 216, height: 84, rx: 7, class: "gedcom-card" }));
+        var n = view.nodes[id], p = n.person;
+        nextPositions[id] = { x: n.x, y: n.y };
+        var g = svgEl("g", {
+          class: "gedcom-node" + (id === rootId ? " root" : ""),
+          transform: "translate(" + n.x + " " + n.y + ")",
+          tabindex: "0", role: "button",
+          "aria-label": (opts.hideUndeceased !== false && !p.deceased) ? "Osoba prywatna" : p.name
+        });
+        g.appendChild(svgEl("rect", { x: -108, y: -44, width: 216, height: 88, rx: 9, class: "gedcom-card" }));
         var privateRecord = opts.hideUndeceased !== false && !p.deceased;
         var displayName = privateRecord ? "Osoba prywatna" : p.name;
-        g.appendChild(svgEl("text", { x: 0, y: -7, class: "gedcom-name" }, displayName.length > 25 ? displayName.slice(0, 23) + "…" : displayName));
+        g.appendChild(svgEl("text", { x: 0, y: -8, class: "gedcom-name" }, displayName.length > 25 ? displayName.slice(0, 23) + "…" : displayName));
         var meta = p.deceased ? [dateLabel(p.birth), dateLabel(p.death)].filter(Boolean).join(" – ") : "dane prywatne / nieustalone";
-        g.appendChild(svgEl("text", { x: 0, y: 19, class: "gedcom-meta" }, meta));
+        g.appendChild(svgEl("text", { x: 0, y: 17, class: "gedcom-meta" }, meta));
+        var place = p.deceased && p.birth && p.birth.place ? p.birth.place : "";
+        if (place) g.appendChild(svgEl("text", { x: 0, y: 32, class: "gedcom-place" }, place.length > 27 ? place.slice(0, 25) + "…" : place));
         g.addEventListener("click", function (ev) { ev.stopPropagation(); showDetails(p); });
         g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); showDetails(p); } });
+        function expander(side, x, y, label) {
+          var has = side === "up" ? (p.famc || []).length > 0 : (p.fams || []).length > 0;
+          if (!has || (side === "up" && mode === "descendants") || (side === "down" && mode === "ancestors")) return;
+          var key = id + "|" + side, folded = !!collapsed[key];
+          var control = svgEl("g", { class: "gedcom-expander " + (folded ? "collapsed" : "expanded"), transform: "translate(" + x + " " + y + ")", role: "button", tabindex: "0", "aria-label": (folded ? "Rozwiń " : "Zwiń ") + (side === "up" ? "przodków" : "potomków") });
+          control.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 12 }));
+          control.appendChild(svgEl("text", { x: 0, y: 4, "text-anchor": "middle" }, folded ? "+" : "−"));
+          function toggle(ev) {
+            ev.stopPropagation(); collapsed[key] = !collapsed[key]; draw();
+          }
+          control.addEventListener("click", toggle);
+          control.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(ev); } });
+          g.appendChild(control);
+        }
+        expander("up", 0, -55);
+        expander("down", 0, 55);
+        var old = previousPositions[id];
+        if (typeof g.animate === "function") {
+          var from = old ? "translate(" + old.x + "px, " + old.y + "px)" : "translate(" + n.x + "px, " + (n.y + 18) + "px)";
+          g.style.transformBox = "view-box";
+          g.animate([{ transform: from, opacity: old ? 0.75 : 0 }, { transform: "translate(" + n.x + "px, " + n.y + "px)", opacity: 1 }], {
+            duration: old ? 420 : 260, easing: "cubic-bezier(.2,.75,.25,1)", fill: "both"
+          });
+        }
         world.appendChild(g);
       });
-      status.textContent = ids.length + " osób widocznych · " + Object.keys(data.individuals).length + " osób w pliku · " + Object.keys(data.families).length + " rodzin";
+      previousPositions = nextPositions;
+      status.textContent = ids.length + " osób widocznych · " + Object.keys(data.individuals).length + " osób w pliku · " + Object.keys(data.families).length + " rodzin · kliknij +/−, aby rozwijać gałęzie";
       fit();
     }
     var pointers = {}, drag = null, pinch = null;
@@ -264,6 +346,12 @@
       .then(function (text) {
         data = global.GedcomParser.parse(text);
         if (!data.individuals[rootId]) throw new Error("Nie znaleziono osoby centralnej " + rootId);
+        Object.keys(data.individuals).forEach(function (id) {
+          collapsed[id + "|up"] = true;
+          collapsed[id + "|down"] = true;
+        });
+        collapsed[rootId + "|up"] = false;
+        collapsed[rootId + "|down"] = false;
         draw();
       })
       .catch(function (err) { status.className = "gedcom-status error"; status.textContent = "Nie udało się wczytać drzewa: " + err.message; });
