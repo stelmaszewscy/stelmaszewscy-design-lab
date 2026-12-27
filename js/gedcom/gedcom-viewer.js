@@ -219,7 +219,8 @@
       var card = (window.OSOBY || []).find(function (x) { return x.id === mappedId || x.gedcomId === p.id; });
       if (card) { var a = html("a", "gedcom-person-link", "Otwórz kartę osoby →"); a.href = "osoba.html?id=" + encodeURIComponent(card.id); detail.appendChild(a); }
     }
-    function draw() {
+    // Independent implementation inspired by Topola's branch expanders and animated layout updates.
+    function draw(preserveView) {
       view = buildView(data, rootId, mode, 4, collapsed);
       world.innerHTML = "";
       var ids = Object.keys(view.nodes);
@@ -271,7 +272,7 @@
           control.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 12 }));
           control.appendChild(svgEl("text", { x: 0, y: 4, "text-anchor": "middle" }, folded ? "+" : "−"));
           function toggle(ev) {
-            ev.stopPropagation(); collapsed[key] = !collapsed[key]; draw();
+            ev.stopPropagation(); collapsed[key] = !collapsed[key]; draw(true);
           }
           control.addEventListener("click", toggle);
           control.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(ev); } });
