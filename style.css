@@ -281,20 +281,9 @@ a.sbox:hover small,a.sbox:focus-visible small{color:var(--gold)}
  padding:12px 14px;background:var(--paper2);font:700 .85rem "Courier New",monospace;letter-spacing:.06em;text-transform:uppercase}
 .schemat-box>summary::-webkit-details-marker{display:none}
 .schemat-box>summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--red)}
-.schemat-box[open]>summary::after{content:"\2212"}
+.schemat-box[open]>summary::after{content:"\\2212"}
 .schemat-box>summary:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
-.schemat-inner{padding:4px 14px 16px;border-top:1px dashed var(--line);min-width:0}
-.schemat-inner .schemat{margin:10px 0 0}
-@media (min-width:700px){
-  .schemat-inner{overflow-x:auto;overscroll-behavior-x:contain}
-  .schemat>ul{width:100%;min-width:0}
-  .schemat li li li .sbox{min-width:108px}
-  .schemat li li li li .sbox{min-width:0}
-}
-.schemat-box{margin:18px 0 24px}
-.schemat-box[open] .schemat-inner{padding-top:10px;padding-bottom:20px}
-.schemat-note{margin:4px 0 12px;line-height:1.5}
-
+.schemat-inner{padding:4px 14px 16px;border-top:1px dashed var(--line)}
 
 /* Karta osoby */
 
