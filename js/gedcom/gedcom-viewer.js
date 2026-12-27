@@ -101,8 +101,8 @@
       var arr = generations[g], rootIndex = arr.indexOf(rootId);
       arr.forEach(function (id, i) {
         var offset = Number(g) === 0 && rootIndex >= 0 ? i - rootIndex : i - (arr.length - 1) / 2;
-        nodes[id].x = offset * 230;
-        nodes[id].y = Number(g) * 150;
+        nodes[id].x = offset * 260;
+        nodes[id].y = Number(g) * 170;
       });
     });
     return { nodes: nodes, edges: edges };
@@ -189,7 +189,7 @@
       var ids = Object.keys(view.nodes);
       if (!ids.length) { status.textContent = "Brak osób do wyświetlenia."; return; }
       var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-      ids.forEach(function (id) { var n = view.nodes[id]; minX = Math.min(minX, n.x - 95); maxX = Math.max(maxX, n.x + 95); minY = Math.min(minY, n.y - 42); maxY = Math.max(maxY, n.y + 42); });
+      ids.forEach(function (id) { var n = view.nodes[id]; minX = Math.min(minX, n.x - 115); maxX = Math.max(maxX, n.x + 115); minY = Math.min(minY, n.y - 48); maxY = Math.max(maxY, n.y + 48); });
       bounds = { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
       view.edges.forEach(function (e) {
         var a = view.nodes[e.a], b = view.nodes[e.b];
@@ -198,12 +198,12 @@
       });
       ids.forEach(function (id) {
         var n = view.nodes[id], p = n.person, g = svgEl("g", { class: "gedcom-node" + (id === rootId ? " root" : ""), transform: "translate(" + n.x + " " + n.y + ")", tabindex: "0", role: "button", "aria-label": (opts.hideUndeceased !== false && !p.deceased) ? "Osoba prywatna" : p.name });
-        g.appendChild(svgEl("rect", { x: -91, y: -35, width: 182, height: 70, rx: 4, class: "gedcom-card" }));
+        g.appendChild(svgEl("rect", { x: -108, y: -42, width: 216, height: 84, rx: 7, class: "gedcom-card" }));
         var privateRecord = opts.hideUndeceased !== false && !p.deceased;
         var displayName = privateRecord ? "Osoba prywatna" : p.name;
-        g.appendChild(svgEl("text", { x: 0, y: -5, class: "gedcom-name" }, displayName.length > 25 ? displayName.slice(0, 23) + "…" : displayName));
+        g.appendChild(svgEl("text", { x: 0, y: -7, class: "gedcom-name" }, displayName.length > 25 ? displayName.slice(0, 23) + "…" : displayName));
         var meta = p.deceased ? [dateLabel(p.birth), dateLabel(p.death)].filter(Boolean).join(" – ") : "dane prywatne / nieustalone";
-        g.appendChild(svgEl("text", { x: 0, y: 17, class: "gedcom-meta" }, meta));
+        g.appendChild(svgEl("text", { x: 0, y: 19, class: "gedcom-meta" }, meta));
         g.addEventListener("click", function (ev) { ev.stopPropagation(); showDetails(p); });
         g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); showDetails(p); } });
         world.appendChild(g);
@@ -215,14 +215,26 @@
     function pointerList() { return Object.keys(pointers).map(function (k) { return pointers[k]; }); }
     function distance(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy); }
     viewport.addEventListener("pointerdown", function (e) {
-      if (e.target.closest && e.target.closest(".gedcom-node")) return;
-      viewport.setPointerCapture(e.pointerId);
-      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var onNode = !!(e.target.closest && e.target.closest(".gedcom-node"));
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY, onNode: onNode };
       var pts = pointerList();
-      if (pts.length === 1) drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+      if (pts.length === 1) {
+        // A single press on a person remains a click; background presses pan.
+        if (!onNode) {
+          try { viewport.setPointerCapture(e.pointerId); } catch (_) {}
+          drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+        } else {
+          drag = null;
+        }
+      }
       if (pts.length === 2) {
+        // Capture both pointers only after a two-finger gesture is established.
+        // This also allows pinch gestures that begin on top of person cards.
+        Object.keys(pointers).forEach(function (id) {
+          try { viewport.setPointerCapture(Number(id)); } catch (_) {}
+        });
         var rect = viewport.getBoundingClientRect(), cx = (pts[0].x + pts[1].x) / 2 - rect.left, cy = (pts[0].y + pts[1].y) / 2 - rect.top;
-        pinch = { distance: Math.max(1, distance(pts[0], pts[1])), scale: scale, worldX: (cx - tx) / scale, worldY: (cy - ty) / scale, rect: rect };
+        pinch = { distance: Math.max(1, distance(pts[0], pts[1])), scale: scale, worldX: (cx - tx) / scale, worldY: (cy - ty) / scale };
         drag = null;
       }
     });
@@ -242,7 +254,7 @@
       delete pointers[e.pointerId];
       var pts = pointerList();
       if (pts.length < 2) pinch = null;
-      if (pts.length === 1) drag = { x: pts[0].x, y: pts[0].y, tx: tx, ty: ty };
+      if (pts.length === 1) drag = pts[0].onNode ? null : { x: pts[0].x, y: pts[0].y, tx: tx, ty: ty };
       else drag = null;
     }
     viewport.addEventListener("pointerup", endPointer);
