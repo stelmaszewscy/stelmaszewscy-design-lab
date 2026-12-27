@@ -20,14 +20,13 @@ a{color:#000;text-decoration:none}h1,h2,h3{break-after:avoid}h1{font-size:22pt}h
 .ancestor-ped{grid-template-rows:repeat(8,minmax(42px,auto))!important}
 .ancestor-node{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;word-break:normal!important;background:#fff!important;border:1px solid #777!important;box-shadow:none!important;font-size:7.5pt;padding:3px 14px 3px 5px!important}.ancestor-node.empty{background:#fff!important}.ancestor-node .node-dates,.ancestor-node .node-place{font-size:6.5pt}
 .generation-section{break-inside:auto!important;page-break-inside:auto!important}img{max-width:100%!important;height:auto}.hero{border-bottom:1px solid #888!important}.couple{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.panel{background:#fff!important;border:1px solid #888!important;padding:10px!important;margin:10px 0!important}.panel:before{display:none!important}.portrait,.portrait-fallback{box-shadow:none!important}
-details.todo{display:none!important}
 footer{margin-top:18px;font-size:9pt}footer::after{content:' \00B7  Adam Stelmaszewski: stelmaszewscy.github.io'}
 }
 
 /* Prevent cards from being sliced at page boundaries. Keep each printed card intact. */
 @media print {
-  .anc-grid, 
-  .sosa-pair, .anc-card,  .generation-section, .panel, .person,
+  .anc-grid { display:block !important; }
+  .sosa-pair, .anc-card, .generation-section, .panel, .person,
   .person-head, .kids, .parents-links, .place-panel, .stat, .card {
     break-inside:avoid !important; page-break-inside:avoid !important;
   }
@@ -36,8 +35,8 @@ footer{margin-top:18px;font-size:9pt}footer::after{content:' \00B7  Adam Stelmas
   .anc-card { display:block !important; margin:0 0 6px !important; }
   .generation-section { break-inside:auto !important; page-break-inside:auto !important; }
   .generation-section h3 { break-after:avoid !important; page-break-after:avoid !important; }
-  
-  
+
+
 }
 
 /* Family tree print layout: keep each visible genealogy card together.
@@ -69,3 +68,40 @@ footer{margin-top:18px;font-size:9pt}footer::after{content:' \00B7  Adam Stelmas
   body:has(ol.chain) .stel-branch { display:block !important; }
   body:has(ol.chain) .stel-child { margin:0 0 4mm !important; }
 }
+
+
+/* Pagination safeguards for the current Sosa and family-tree markup. */
+/* Print: avoid grid/flex fragmentation; print each information card as an indivisible block. */
+@media print {
+  .anc-grid, .couple, .marriages, .sosa-pair-members {
+    display:block !important; min-width:0 !important; width:100% !important;
+  }
+  .sosa-pair, .anc-card, .marriage-card, .stel-child, .lg, .stat, .card,
+  .place-panel, .quote, .box, .person, .person-head, .kids, ol.chain > li,
+  .sib li {
+    display:table !important; width:100% !important; max-width:100% !important;
+    table-layout:fixed !important; break-inside:avoid !important;
+    page-break-inside:avoid !important; -webkit-column-break-inside:avoid !important;
+    overflow:visible !important; transform:none !important;
+  }
+  .generation-section, .panel, .anc-grid, .couple, .marriages {
+    break-inside:auto !important; page-break-inside:auto !important;
+    overflow:visible !important; transform:none !important;
+  }
+  .generation-section { margin:10px 0 14px !important; }
+  .generation-section h3 { break-after:avoid !important; page-break-after:avoid !important; }
+  .anc-card { margin:0 0 7px !important; }
+  .sosa-pair { margin:0 0 8px !important; }
+  .sosa-pair-members { display:block !important; }
+  .sosa-pair .anc-card { margin:0 0 5px !important; }
+  .couple > .person { margin:0 0 10px !important; }
+  .person-head { display:table !important; }
+
+  .anc-grid > .sosa-pair { display:table !important; }
+  .panel { padding:8px !important; margin:8px 0 !important; }
+
+  .anc-card, .sosa-pair { color:#000 !important; background:#fff !important; }
+  .anc-name { color:#000 !important; }
+}
+
+@media print { details.todo { display:none !important; } }
