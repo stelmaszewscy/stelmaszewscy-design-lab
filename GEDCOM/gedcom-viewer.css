@@ -181,3 +181,56 @@
 @media(prefers-reduced-motion:reduce){
   .gedcom-topola .gedcom-viewport{scroll-behavior:auto;}
 }
+
+
+/* Topola — karta szczegółów w pergaminowej palecie księgi, ze złotym ornamentem. */
+.gedcom-topola .gedcom-detail{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  color:var(--ink,#2b1d12);
+  background:
+    radial-gradient(ellipse at 92% 8%,rgba(169,124,32,.13),transparent 42%),
+    linear-gradient(135deg,rgba(255,255,255,.28),transparent 58%),
+    var(--paper,#e9dcc0);
+  border:1px solid rgba(169,124,32,.72);
+  border-left:4px solid var(--gold,#a97c20);
+  box-shadow:3px 3px 0 rgba(40,25,10,.16),inset 0 0 0 3px rgba(169,124,32,.07);
+}
+.gedcom-topola .gedcom-detail::after{
+  content:"❧";
+  position:absolute;
+  z-index:-1;
+  right:12px;
+  bottom:-30px;
+  color:var(--gold,#a97c20);
+  opacity:.13;
+  font: normal 112px/1 Georgia,serif;
+  transform:rotate(-18deg);
+  pointer-events:none;
+}
+.gedcom-topola .gedcom-detail h3{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--ink,#2b1d12);
+  font-variant:small-caps;
+  letter-spacing:.025em;
+}
+.gedcom-topola .gedcom-detail h3::after{
+  content:"✦";
+  color:var(--gold,#a97c20);
+  font-size:.78em;
+}
+.gedcom-topola .gedcom-detail-row{position:relative;color:var(--ink,#2b1d12);}
+.gedcom-topola .gedcom-person-link{
+  position:relative;
+  color:var(--red,#8b1e1e);
+  text-decoration-color:var(--gold,#a97c20);
+  text-underline-offset:3px;
+}
+.gedcom-topola .gedcom-person-link:hover{color:var(--ink,#2b1d12);}
+@media(max-width:600px){
+  .gedcom-topola .gedcom-detail::after{right:3px;bottom:-24px;font-size:88px;}
+}
