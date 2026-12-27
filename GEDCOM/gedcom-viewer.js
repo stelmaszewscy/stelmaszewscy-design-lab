@@ -17,7 +17,7 @@
   function dateLabel(e) { return e && e.date ? e.date : ""; }
   function buildView(data, rootId, mode, depth, collapsed) {
     var people = data.individuals, families = data.families, nodes = {}, edges = [], spouseKeys = {};
-    function isCollapsed(id, side) { return !!collapsed[id + "|" + side]; }
+    function isFamilyCollapsed(familyId, side) { return !!collapsed[familyId + "|" + side]; }
     function add(id, gen) {
       if (!id || !people[id]) return null;
       if (!nodes[id]) nodes[id] = { person: people[id], gen: gen };
@@ -41,9 +41,9 @@
       for (var level = 1; level <= depth; level++) {
         var next = [];
         frontier.forEach(function (id) {
-          if (isCollapsed(id, "up")) return;
           var p = people[id];
           (p ? p.famc : []).forEach(function (fid) {
+            if (isFamilyCollapsed(fid, "up")) return;
             var f = families[fid]; if (!f) return;
             [f.husband, f.wife].forEach(function (pid) {
               if (pid && people[pid]) { add(pid, -level); edge(pid, id, "parent", fid); next.push(pid); }
@@ -54,20 +54,18 @@
         frontier = Array.from(new Set(next));
       }
     }
-    // Descendant branches can be opened from any visible person, including
-    // ancestors. This is essential for exploring children of an ancestor's
-    // other marriages without switching the whole chart to descendants mode.
-    var down = Object.keys(nodes).filter(function (id) {
-      return !isCollapsed(id, "down") &&
-        (mode === "descendants" || mode === "all" || mode === "ancestors");
-    });
+    // Each FAM record owns its own expand/collapse state. This lets a
+    // person reveal children from one marriage without opening every union.
+    var down = Object.keys(nodes);
+    var processedDownFamilies = {};
     for (var d = 1; d <= depth && down.length; d++) {
       var dn = [];
       down.forEach(function (id) {
-        if (isCollapsed(id, "down")) return;
         var p = people[id], parentGen = nodes[id].gen;
         (p ? p.fams : []).forEach(function (fid) {
+          if (isFamilyCollapsed(fid, "down") || processedDownFamilies[fid]) return;
           var f = families[fid]; if (!f) return;
+          processedDownFamilies[fid] = true;
           if (f.husband && f.wife) spouse(f.husband, f.wife, parentGen, fid);
           (f.children || []).forEach(function (cid) {
             if (!people[cid]) return;
@@ -83,8 +81,9 @@
     }
     // Show the root's parents and siblings as one family group.
     var root = people[rootId];
-    if ((mode === "ancestors" || mode === "all") && root && !isCollapsed(rootId, "up")) {
+    if ((mode === "ancestors" || mode === "all") && root) {
       (root.famc || []).forEach(function (fid) {
+        if (isFamilyCollapsed(fid, "up")) return;
         var f = families[fid]; if (!f) return;
         [f.husband, f.wife].forEach(function (pid) {
           if (pid && people[pid]) { add(pid, -1); edge(pid, rootId, "parent", fid); }
@@ -206,8 +205,8 @@
       var b = html("button", "gedcom-mode" + (i === 0 ? " active" : ""), m[1]); b.type = "button";
       b.addEventListener("click", function () {
         mode = m[0];
-        collapsed[rootId + "|up"] = mode === "descendants";
-        collapsed[rootId + "|down"] = mode === "ancestors";
+        (data.individuals[rootId].famc || []).forEach(function (fid) { collapsed[fid + "|up"] = mode === "descendants"; });
+        (data.individuals[rootId].fams || []).forEach(function (fid) { collapsed[fid + "|down"] = mode === "ancestors"; });
         modes.querySelectorAll("button").forEach(function (x) { x.classList.toggle("active", x === b); });
         draw();
       });
@@ -338,16 +337,25 @@
         function expander(side, x, y, label) {
           var has = side === "up" ? (p.famc || []).length > 0 : (p.fams || []).length > 0;
           if (!has || (side === "up" && mode === "descendants")) return;
-          var key = id + "|" + side, folded = !!collapsed[key];
-          var control = svgEl("g", { class: "gedcom-expander " + (folded ? "collapsed" : "expanded"), transform: "translate(" + x + " " + y + ")", role: "button", tabindex: "0", "aria-label": (folded ? "Rozwiń " : "Zwiń ") + (side === "up" ? "przodków" : "potomków") });
+          var familyIds = side === "up" ? (p.famc || []) : (p.fams || []);
+          familyIds.forEach(function (familyId, familyIndex) {
+            var family = data.families[familyId];
+            if (!family) return;
+            // A descendant-family expander is shown once, on the first
+            // available parent card, not duplicated on both spouses.
+            if (side === "down" && family.husband && family.husband !== id) return;
+            var key = familyId + "|" + side, folded = !!collapsed[key];
+            var offset = (familyIndex - (familyIds.length - 1) / 2) * 28;
+            var control = svgEl("g", { class: "gedcom-expander " + (folded ? "collapsed" : "expanded"), transform: "translate(" + (x + offset) + " " + y + ")", role: "button", tabindex: "0", "aria-label": (folded ? "Rozwiń " : "Zwiń ") + (side === "up" ? "rodzinę rodziców" : "dzieci rodziny") });
           control.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 12 }));
           control.appendChild(svgEl("text", { x: 0, y: 4, "text-anchor": "middle" }, folded ? "+" : "−"));
-          function toggle(ev) {
-            ev.stopPropagation(); collapsed[key] = !collapsed[key]; draw(true);
-          }
-          control.addEventListener("click", toggle);
-          control.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(ev); } });
-          g.appendChild(control);
+            function toggle(ev) {
+              ev.stopPropagation(); collapsed[key] = !collapsed[key]; draw(true);
+            }
+            control.addEventListener("click", toggle);
+            control.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(ev); } });
+            g.appendChild(control);
+          });
         }
         expander("up", 0, -55);
         expander("down", 0, 55);
@@ -418,14 +426,11 @@
       .then(function (text) {
         data = global.GedcomParser.parse(text);
         if (!data.individuals[rootId]) throw new Error("Nie znaleziono osoby centralnej " + rootId);
-        Object.keys(data.individuals).forEach(function (id) {
-          collapsed[id + "|up"] = true;
-          collapsed[id + "|down"] = true;
+        Object.keys(data.families).forEach(function (fid) {
+          collapsed[fid + "|up"] = true;
+          collapsed[fid + "|down"] = true;
         });
-        collapsed[rootId + "|up"] = false;
-        // The default ancestors view stays focused on the direct lineage.
-        // Descendant families of ancestors are opened deliberately with +.
-        collapsed[rootId + "|down"] = true;
+        (data.individuals[rootId].famc || []).forEach(function (fid) { collapsed[fid + "|up"] = false; });
         draw();
       })
       .catch(function (err) { status.className = "gedcom-status error"; status.textContent = "Nie udało się wczytać drzewa: " + err.message; });
