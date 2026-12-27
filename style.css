@@ -693,3 +693,44 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
 /* Zachowanie tła po scaleniu arkuszy stron: każda podstrona zachowuje własny wariant. */
 
 @media screen { body:has(.ticker){background:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.18),transparent 55%),radial-gradient(ellipse at 80% 90%,rgba(0,0,0,.18),transparent 55%),repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 4px),var(--paper)} body:has(.ped){background:var(--paper)} }
+
+/* Fix: nested flex trees must stretch to the full width of their parent branch.
+   Without this, the nested ULs shrink to their contents and later generations
+   become narrow, uneven and can collide with neighboring cards. */
+@media screen and (min-width:700px) {
+  .schemat {
+    display:block;
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+  }
+  .schemat > ul {
+    display:flex;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  .schemat ul ul {
+    display:flex;
+    align-self:stretch;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  .schemat li {
+    flex:1 1 0;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  .schemat .sbox {
+    display:block;
+    width:100%;
+    max-width:230px;
+    min-width:0;
+    box-sizing:border-box;
+    overflow-wrap:anywhere;
+  }
+  .schemat li li li .sbox {
+    max-width:140px;
+  }
+}
