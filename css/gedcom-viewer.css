@@ -53,3 +53,27 @@
 .gedcom-expander.collapsed:hover circle,.gedcom-expander.collapsed:focus circle{fill:#438864;}
 @keyframes gedcom-branch-in{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.gedcom-edge,.gedcom-card,.gedcom-expander circle{transition:none!important}}
+
+
+/* Family relationship grammar: one shared parent-to-children bus, no sibling-to-sibling links. */
+.gedcom-edge.family{
+  fill:none;
+  stroke:#80633a;
+  stroke-width:2.4;
+  stroke-linecap:square;
+  stroke-linejoin:round;
+  stroke-dasharray:none;
+  opacity:.92;
+}
+.gedcom-edge.spouse{
+  fill:none;
+  stroke:#8b1e1e;
+  stroke-width:2;
+  stroke-dasharray:none;
+  stroke-linecap:round;
+  opacity:.9;
+}
+.gedcom-edge.sibling{display:none;}
+@media(prefers-reduced-motion:reduce){
+  .gedcom-edge.family,.gedcom-edge.spouse{transition:none!important;}
+}
