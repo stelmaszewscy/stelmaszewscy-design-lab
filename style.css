@@ -51,7 +51,6 @@ body::after{ /* delikatny efekt CRT/skanów */
 
 /* nagłówek */
 header{text-align:center; padding:46px 10px 30px; position:relative}
-@keyframes float{50%{transform:translateY(-6px)}}
 h1{
   font-size:clamp(2rem,6vw,3.8rem); margin:.2em 0 .1em; letter-spacing:.04em;
   font-variant:small-caps; text-shadow:2px 2px 0 var(--shadow);
@@ -175,12 +174,6 @@ footer{
 .pin .pin-lbl{left:calc(100% + 5px)}
 .pin.side-left .pin-lbl{left:auto; right:calc(100% + 5px)}
 
-@media (max-width:600px){
-  .pin-num{width:19px; height:19px; font-size:10px; border-width:1.5px}
-  .pin-lbl{font-size:8.5px; padding:1px 4px}
-  .pin .pin-lbl{left:calc(100% + 3px)}
-  .pin.side-left .pin-lbl{left:auto; right:calc(100% + 3px)}
-}
 
 /* okienko opisu miejsca pod mapą */
 .place-panel{
@@ -216,8 +209,10 @@ footer{
 .place-links a:hover{background:var(--red); color:var(--paper)}
 
 @media (max-width:600px){
-  .pin-num{width:20px; height:20px; font-size:11px}
+  .pin-num{width:20px; height:20px; font-size:11px; border-width:1.5px}
   .pin-lbl{font-size:9px; padding:1px 4px}
+  .pin .pin-lbl{left:calc(100% + 3px)}
+  .pin.side-left .pin-lbl{left:auto; right:calc(100% + 3px)}
 }
   /* --- DRZEWO RODÓW --- */
 .oak{position:relative;max-width:900px;margin:14px auto 0}
@@ -295,7 +290,7 @@ a.sbox:hover small,a.sbox:focus-visible small{color:var(--gold)}
 /* Karta osoby */
 
 
-ody{margin:0;color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;background:var(--paper)}.wrap{max-width:980px;margin:auto;padding:24px 18px 60px}a{color:var(--red)}.back{font: .85rem 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;border-top:3px double var(--line);border-bottom:3px double var(--line);padding:8px 4px;display:block}.role{font:.85rem 'Courier New',monospace;color:var(--red);text-transform:uppercase;letter-spacing:.1em;margin-top:28px}h1{font-variant:small-caps;font-size:clamp(2rem,6vw,3.2rem);margin:.1em 0}.dates{font:1.1rem 'Courier New',monospace}h2{font-variant:small-caps;font-size:1.6rem;margin:34px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.lead{max-width:70ch}.note{font-size:.85rem;opacity:.85;margin:4px 0 12px}.scroll{overflow-x:auto;padding:4px 4px 12px}.heads,.ped{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:8px 22px;min-width:800px}.heads div{font:.75rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}.ped{grid-template-rows:repeat(8,minmax(54px,auto))}.p{display:flex;flex-direction:column;justify-content:center;background:var(--paper2);border:1px solid var(--line);padding:6px 24px 6px 10px;position:relative;box-shadow:3px 3px 0 var(--shadow);font-size:.9rem}.p b{display:block;line-height:1.25}.p .d{font:.78rem 'Courier New',monospace;color:var(--red)}.p .m{font-size:.78rem;opacity:.85}.p .n{position:absolute;top:2px;right:6px;font:.65rem 'Courier New',monospace;opacity:.55}.p.empty{background:transparent;border-style:dashed;box-shadow:none;opacity:.6;font-style:italic}.p-foto{display:block;width:100%;max-width:170px;max-height:215px;aspect-ratio:1122/1402;object-fit:cover;object-position:center top;margin:0 auto 10px;border:1px solid var(--line)}.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:40px;font:.85rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.06em}footer{margin-top:40px;text-align:center;font:.8rem 'Courier New',monospace;border-top:3px double var(--line);padding-top:14px}h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}.anc-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 26px}.sosa-pair{border:1px solid var(--line);background:var(--paper2);padding:8px;min-width:0}.sosa-pair-title{font:700 .78rem 'Courier New',monospace;letter-spacing:.06em;margin:0 0 7px}.sosa-pair-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.anc-card{min-width:0;background:var(--paper2);border:1px solid var(--line);border-left:3px solid var(--line);padding:10px;overflow-wrap:anywhere}.anc-card.unknown,.anc-card.sosa-missing{border-style:dashed;opacity:.8}.anc-top{display:flex;flex-direction:column-reverse;gap:5px}.anc-name{font-weight:bold;font-size:1rem;line-height:1.3}.anc-right{display:flex;align-items:center;gap:6px}.anc-sosa{padding:2px 6px;border-radius:4px;background:var(--red);color:#fff3dc;font:700 .75rem 'Courier New',monospace}.anc-meta{margin-top:6px;font:.8rem/1.45 'Courier New',monospace}.anc-meta div{margin-top:2px}.anc-note{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:.85rem;font-style:italic}.dot,.lv,.anc-lv{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);vertical-align:middle;flex-shrink:0}.dot[data-lv='2'],.lv[data-lv='2'],.anc-lv[data-lv='2']{background:var(--ink)}.dot[data-lv='1'],.lv[data-lv='1'],.anc-lv[data-lv='1']{border-color:var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}.dot[data-lv='0'],.lv[data-lv='0'],.anc-lv[data-lv='0']{border-color:var(--line);opacity:.65}.lv{position:absolute;right:7px;bottom:6px}.lv-legend{font-size:.85rem;padding:8px 12px;border:1px dashed var(--line);background:rgba(220,203,165,.45)}.lv-legend .dot{margin-right:5px}.src{list-style:none;margin:8px 0 0;padding:0}.src li{padding:8px 0;border-bottom:1px dotted var(--line)}.src .s-who{font-size:.92rem}.src .s-sosa{font:.8rem 'Courier New',monospace;color:var(--red);margin-right:4px}.src .s-ev{font:.72rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-left:4px}.src .s-t{font-weight:700}.src .s-meta{font-size:.85rem;opacity:.9}.src .s-n{font-size:.82rem;font-style:italic;opacity:.85}h3.sec-h{font:.8rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin:18px 0 4px}@media(max-width:600px){.wrap{padding:15px 10px 40px}.sosa-pair{padding:6px}.sosa-pair-members{gap:5px}.anc-card{padding:7px 6px}.anc-name{font-size:.86rem}.anc-meta{font-size:.7rem}.anc-sosa{font-size:.68rem}}
+.wrap{max-width:980px;margin:auto;padding:24px 18px 60px}a{color:var(--red)}.back{font: .85rem 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;border-top:3px double var(--line);border-bottom:3px double var(--line);padding:8px 4px;display:block}.role{font:.85rem 'Courier New',monospace;color:var(--red);text-transform:uppercase;letter-spacing:.1em;margin-top:28px}h1{font-variant:small-caps;font-size:clamp(2rem,6vw,3.2rem);margin:.1em 0}.dates{font:1.1rem 'Courier New',monospace}h2{font-variant:small-caps;font-size:1.6rem;margin:34px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}.lead{max-width:70ch}.note{font-size:.85rem;opacity:.85;margin:4px 0 12px}.scroll{overflow-x:auto;padding:4px 4px 12px}.heads,.ped{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:8px 22px;min-width:800px}.heads div{font:.75rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--red)}.ped{grid-template-rows:repeat(8,minmax(54px,auto))}.p{display:flex;flex-direction:column;justify-content:center;background:var(--paper2);border:1px solid var(--line);padding:6px 24px 6px 10px;position:relative;box-shadow:3px 3px 0 var(--shadow);font-size:.9rem}.p b{display:block;line-height:1.25}.p .d{font:.78rem 'Courier New',monospace;color:var(--red)}.p .m{font-size:.78rem;opacity:.85}.p .n{position:absolute;top:2px;right:6px;font:.65rem 'Courier New',monospace;opacity:.55}.p.empty{background:transparent;border-style:dashed;box-shadow:none;opacity:.6;font-style:italic}.p-foto{display:block;width:100%;max-width:170px;max-height:215px;aspect-ratio:1122/1402;object-fit:cover;object-position:center top;margin:0 auto 10px;border:1px solid var(--line)}.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:40px;font:.85rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.06em}footer{margin-top:40px;text-align:center;font:.8rem 'Courier New',monospace;border-top:3px double var(--line);padding-top:14px}h3.gen{font-variant:small-caps;font-size:1.2rem;margin:22px 0 6px}.anc-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 26px}.sosa-pair{border:1px solid var(--line);background:var(--paper2);padding:8px;min-width:0}.sosa-pair-title{font:700 .78rem 'Courier New',monospace;letter-spacing:.06em;margin:0 0 7px}.sosa-pair-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.anc-card{min-width:0;background:var(--paper2);border:1px solid var(--line);border-left:3px solid var(--line);padding:10px;overflow-wrap:anywhere}.anc-card.unknown,.anc-card.sosa-missing{border-style:dashed;opacity:.8}.anc-top{display:flex;flex-direction:column-reverse;gap:5px}.anc-name{font-weight:bold;font-size:1rem;line-height:1.3}.anc-right{display:flex;align-items:center;gap:6px}.anc-sosa{padding:2px 6px;border-radius:4px;background:var(--red);color:#fff3dc;font:700 .75rem 'Courier New',monospace}.anc-meta{margin-top:6px;font:.8rem/1.45 'Courier New',monospace}.anc-meta div{margin-top:2px}.anc-note{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:.85rem;font-style:italic}.dot,.lv,.anc-lv{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);vertical-align:middle;flex-shrink:0}.dot[data-lv='2'],.lv[data-lv='2'],.anc-lv[data-lv='2']{background:var(--ink)}.dot[data-lv='1'],.lv[data-lv='1'],.anc-lv[data-lv='1']{border-color:var(--gold);background:linear-gradient(90deg,var(--gold) 50%,transparent 50%)}.dot[data-lv='0'],.lv[data-lv='0'],.anc-lv[data-lv='0']{border-color:var(--line);opacity:.65}.lv{position:absolute;right:7px;bottom:6px}.lv-legend{font-size:.85rem;padding:8px 12px;border:1px dashed var(--line);background:rgba(220,203,165,.45)}.lv-legend .dot{margin-right:5px}.src{list-style:none;margin:8px 0 0;padding:0}.src li{padding:8px 0;border-bottom:1px dotted var(--line)}.src .s-who{font-size:.92rem}.src .s-sosa{font:.8rem 'Courier New',monospace;color:var(--red);margin-right:4px}.src .s-ev{font:.72rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-left:4px}.src .s-t{font-weight:700}.src .s-meta{font-size:.85rem;opacity:.9}.src .s-n{font-size:.82rem;font-style:italic;opacity:.85}h3.sec-h{font:.8rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--red);margin:18px 0 4px}@media(max-width:600px){.wrap{padding:15px 10px 40px}.sosa-pair{padding:6px}.sosa-pair-members{gap:5px}.anc-card{padding:7px 6px}.anc-name{font-size:.86rem}.anc-meta{font-size:.7rem}.anc-sosa{font-size:.68rem}}
 
 
 /* Drzewo rodziny */
@@ -400,7 +395,6 @@ details.todo{margin-top:30px;border:1px dashed var(--line);padding:8px 14px;back
 details.todo summary{cursor:pointer;font-family:"Courier New",monospace;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
 details.todo p{font-size:.88rem;margin:6px 0}
 footer{margin-top:40px;text-align:center;font-family:"Courier New",monospace;font-size:.8rem;border-top:3px double var(--line);padding-top:14px}
-@media print{.chips{display:none!important}details.todo{display:none}}
 
 
 /* O autorze */
@@ -598,12 +592,12 @@ body:has(.hero) .person-name{color:#fff0d4!important}
 body:has(.hero) .story,body:has(.hero) .story p{color:#f3e5d1!important}
 body:has(.hero) .portrait,body:has(.hero) .portrait-fallback{background:#1a2d40!important;border-color:#d1ad70!important;color:#e8d5b4!important}
 body:has(.hero) .kids{background:#1b3045!important;border-left-color:#e3b971!important;color:#f4e7d2!important}
-body:has(.hero) .tree-card{background:linear-gradient(145deg,#263e52,#14283d)!important;border:1px solid #a58a58!important;border-left:4px solid #d7b275!important;color:#f5e8d5!important;box-shadow:0 8px 20px #060d18!important}
-body:has(.hero) .tree-card.unknown{opacity:1!important;background:#182a3d!important}
-body:has(.hero) .tree-card-name{color:#fff0d7!important}
-body:has(.hero) .tree-card-meta{color:#e9d9c2!important}
-body:has(.hero) .tree-card-num{background:#e7c17f!important;color:#122237!important}
-body:has(.hero) .tree-generation h3,body:has(.hero) .ancestor-heads div{color:#e7c17f!important}
+
+
+body:has(.hero) 
+body:has(.hero) 
+body:has(.hero) 
+body:has(.hero) .generation-section h3,body:has(.hero) .ancestor-heads div{color:#e7c17f!important}
 body:has(.hero) .ancestor-node{background:#20374b!important;color:#f4e7d3!important;border:1px solid #a58a58!important;box-shadow:0 5px 15px #060d18!important}
 body:has(.hero) .ancestor-node.empty{background:#11263a!important;opacity:.85!important}
 body:has(.hero) .ancestor-node .node-dates{color:#e7c17f!important}
@@ -616,7 +610,6 @@ body:has(.hero) footer{color:#d9c6a7!important;border-color:#9c8154!important}
 /* merged: osoba-2.css */
 @media screen {
 /* Karty dzieci Jana i Ewy: layout only. Shared colors are in royal-archive.css and stelmaszewscy-cards.css. */
-*{box-sizing:border-box}
 body{margin:0;font-family:Georgia,'Times New Roman',serif;line-height:1.6}
 .wrap{max-width:1080px;margin:auto;padding:24px 18px 60px}
 .back{font:.82rem 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;border-block:3px double var(--line);padding:8px 4px;display:block;text-decoration:none}
@@ -629,23 +622,23 @@ h2{font-variant:small-caps;font-size:1.65rem;margin:0 0 10px;border-bottom:1px s
 .portrait,.portrait-fallback{width:clamp(112px,20vw,190px);aspect-ratio:4/5;flex:none;padding:4px;object-fit:cover;object-position:center top}.portrait-fallback{display:grid;place-items:center;text-align:center;padding:12px;font:.75rem 'Courier New',monospace;border-style:dashed}
 .person-name{font-variant:small-caps;font-size:1.45rem;line-height:1.2;margin:2px 0 6px}.person-dates{font:.85rem 'Courier New',monospace}.story{margin-top:14px}.story p{margin:0 0 9px}
 .divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:18px 0}.kids{border-left:3px solid var(--gold);padding:9px 13px;margin-top:16px}.kids ul{margin:5px 0 0;padding-left:20px}
-.tree{margin-top:16px}.tree-generation{margin:14px 0 20px}.tree-generation h3{font:700 .8rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
-.tree-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.tree-card{padding:11px 13px;min-width:0}.tree-card.unknown{border-style:dashed;border-left-style:solid}
-.tree-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.tree-card-name{font-weight:bold;font-size:1rem;line-height:1.3}
-.tree-card-num{flex-shrink:0;padding:1px 7px;border-radius:999px;font:700 .76rem 'Courier New',monospace}
-.tree-card-meta{margin-top:6px;font:.8rem 'Courier New',monospace;line-height:1.45}.tree-card-meta div{margin-top:2px}.tree-pair{display:grid;gap:6px}
-.tree-card-name-link,.ancestor-node a{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.tree{margin-top:16px}.generation-section{margin:14px 0 20px}.generation-section h3{font:700 .8rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+
+
+
+
+
+.ancestor-node a{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
 .ancestor-scroll{overflow-x:auto;padding:4px 4px 14px;touch-action:pan-x pan-y}.ancestor-heads,.ancestor-ped{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:8px 22px;min-width:800px}.ancestor-heads div{font:.75rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em}.ancestor-ped{grid-template-rows:repeat(8,minmax(64px,auto))}
 .ancestor-node{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:7px 22px 7px 10px;position:relative;font-size:.88rem}.ancestor-node b{display:block;line-height:1.25}.ancestor-node .node-dates{font:.76rem 'Courier New',monospace}.ancestor-node .node-place{font-size:.76rem}.ancestor-node .node-num{position:absolute;top:2px;right:6px;font:.65rem 'Courier New',monospace}.ancestor-node.empty{border-style:dashed;font-style:italic}
 .nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;font:.8rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.06em}.nav a{padding:8px 10px;border:1px solid var(--line);text-decoration:none}
 footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;border-top:3px double var(--line);padding-top:14px}.error{text-align:center;padding:55px 15px}
 .eyebrow a{text-decoration:none;border-bottom:1px dotted currentColor}
 .parents-links{display:flex;justify-content:center;align-items:center;gap:10px 22px;flex-wrap:wrap;margin:18px auto 0;padding:12px 16px;max-width:680px;text-align:center}.parents-links strong{font:700 .72rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em}.parents-links a{font-variant:small-caps;font-size:1.08rem;text-decoration-color:var(--gold);text-underline-offset:3px}
-@media(max-width:600px){.tree-grid{grid-template-columns:1fr;gap:10px}}
-@media(max-width:680px){.couple,.tree-level{grid-template-columns:1fr}.person-head{align-items:flex-start}.portrait,.portrait-fallback{width:116px}.panel{padding:17px 14px}}
+@media(max-width:600px){}
+@media(max-width:680px){.couple{grid-template-columns:1fr}.person-head{align-items:flex-start}.portrait,.portrait-fallback{width:116px}.panel{padding:17px 14px}}
 @media(max-width:390px){.person-head{display:block}.portrait,.portrait-fallback{display:block;margin:0 auto 12px;width:150px}.person-name,.person-dates{text-align:center}}
-@media print{body{background:#fff!important}.wrap{max-width:none;padding:0}.back,.nav{display:none!important}.panel,.tree-couple,.tree-root{box-shadow:none;break-inside:avoid}.portrait{box-shadow:none}}
+@media print{body{background:#fff!important}.wrap{max-width:none;padding:0}.back,.nav{display:none!important}.panel{box-shadow:none;break-inside:avoid}.portrait{box-shadow:none}}
 
 }
 
@@ -661,76 +654,54 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
   body:not(:has(.ticker)) .wrap > p + h2 { margin-top: 46px; }
   body:has(.hero) #app > .panel + .panel { margin-top: 38px !important; }
   body:has(.hero) .panel > h2 { margin-bottom: 18px !important; }
-  body:has(.hero) .tree-generation { margin: 24px 0 30px !important; }
-  body:has(.hero) .tree-grid {
-    display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-    align-items:stretch; gap:12px !important;
-  }
+  body:has(.hero) .generation-section { margin: 24px 0 30px !important; }
+  
   /* Match the compact Sosa ancestor-node treatment, not the larger decorative family tiles. */
-  body:has(.hero) .tree-card {
-    position:relative !important; display:block !important; min-width:0; min-height:0;
-    padding:12px 34px 12px 14px !important; overflow-wrap:anywhere;
-    background:#20374b !important; color:#f4e7d3 !important;
-    border:1px solid #a58a58 !important; border-left:4px solid #d7ac60 !important;
-    border-radius:3px !important; box-shadow:0 5px 15px #060d18 !important;
-  }
-  body:has(.hero) .tree-card.unknown {
-    background:#17293a !important; border:1px dashed #9a8a6f !important;
-    border-left:4px solid #d7ac60 !important; opacity:1 !important;
-  }
-  body:has(.hero) .tree-card-top { display:block !important; }
-  body:has(.hero) .tree-card-name {
-    display:block; color:#fff0d7 !important; font:700 1rem/1.3 Georgia,serif !important;
-    text-decoration:underline; text-decoration-color:#d7ac60; text-underline-offset:3px;
-  }
-  body:has(.hero) .tree-card-num {
-    position:absolute; top:7px; right:7px; padding:1px 5px !important;
-    border-radius:3px !important; background:#e7c27f !important; color:#0c1a2b !important;
-    font:700 .68rem 'Courier New',monospace !important;
-  }
-  body:has(.hero) .tree-card-meta {
-    margin-top:7px !important; color:#e8d7bc !important;
-    font:400 .76rem/1.4 'Courier New',monospace !important;
-  }
+  
+  
+  body:has(.hero) 
+  body:has(.hero) 
+  body:has(.hero) 
+  body:has(.hero) 
   @media(max-width:600px) {
-    body:has(.hero) .tree-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; }
-    body:has(.hero) .tree-card { padding:10px 29px 10px 10px !important; }
-    body:has(.hero) .tree-card-name { font-size:.9rem !important; }
-    body:has(.hero) .tree-card-meta { font-size:.68rem !important; }
+    
+    
+    body:has(.hero) 
+    body:has(.hero) 
   }
 }
 
 /* Print: avoid grid/flex fragmentation; print each information card as an indivisible block. */
 @media print {
-  .anc-grid, .tree-grid, .couple, .marriages, .sosa-pair-members {
+  .anc-grid, .couple, .marriages, .sosa-pair-members {
     display:block !important; min-width:0 !important; width:100% !important;
   }
-  .sosa-pair, .anc-card, .tree-card, .marriage-card, .stel-child, .lg, .stat, .card,
+  .sosa-pair, .anc-card, .marriage-card, .stel-child, .lg, .stat, .card,
   .place-panel, .quote, .box, .person, .person-head, .kids, ol.chain > li,
-  .sib li, .gl li {
+  .sib li {
     display:table !important; width:100% !important; max-width:100% !important;
     table-layout:fixed !important; break-inside:avoid !important;
     page-break-inside:avoid !important; -webkit-column-break-inside:avoid !important;
     overflow:visible !important; transform:none !important;
   }
-  .tree-generation, .panel, .anc-grid, .tree-grid, .couple, .marriages {
+  .generation-section, .panel, .anc-grid, .couple, .marriages {
     break-inside:auto !important; page-break-inside:auto !important;
     overflow:visible !important; transform:none !important;
   }
-  .tree-generation { margin:10px 0 14px !important; }
-  .tree-generation h3 { break-after:avoid !important; page-break-after:avoid !important; }
-  .tree-card, .anc-card { margin:0 0 7px !important; }
+  .generation-section { margin:10px 0 14px !important; }
+  .generation-section h3 { break-after:avoid !important; page-break-after:avoid !important; }
+  .anc-card { margin:0 0 7px !important; }
   .sosa-pair { margin:0 0 8px !important; }
   .sosa-pair-members { display:block !important; }
   .sosa-pair .anc-card { margin:0 0 5px !important; }
   .couple > .person { margin:0 0 10px !important; }
   .person-head { display:table !important; }
-  .tree-grid > .tree-card { display:table !important; }
+  
   .anc-grid > .sosa-pair { display:table !important; }
   .panel { padding:8px !important; margin:8px 0 !important; }
-  .tree-card-num { position:absolute !important; }
-  .tree-card, .anc-card, .sosa-pair { color:#000 !important; background:#fff !important; }
-  .tree-card-name, .anc-name { color:#000 !important; }
+  
+  .anc-card, .sosa-pair { color:#000 !important; background:#fff !important; }
+  .anc-name { color:#000 !important; }
 }
 
 @media screen {
@@ -738,7 +709,7 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
   .wrap > #app > .panel > h2,
   .wrap > #app > .panel > .tree > h2 { margin:0 0 18px !important; }
   .wrap > #app > .panel + .panel { margin-top:38px !important; }
-  .wrap > #app > .tree-generation + .tree-generation { margin-top:30px !important; }
+  .wrap > #app > .generation-section + .generation-section { margin-top:30px !important; }
 }
 
 
