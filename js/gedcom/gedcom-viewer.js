@@ -235,7 +235,11 @@
       view.edges.forEach(function (e) {
         var a = view.nodes[e.a], b = view.nodes[e.b], d;
         if (e.type === "spouse") {
-          d = "M " + (a.x + 108) + " " + a.y + " C " + (a.x + 145) + " " + a.y + ", " + (b.x - 145) + " " + b.y + ", " + (b.x - 108) + " " + b.y;
+          if (a.x <= b.x) {
+            d = "M " + (a.x + 108) + " " + a.y + " C " + (a.x + 145) + " " + a.y + ", " + (b.x - 145) + " " + b.y + ", " + (b.x - 108) + " " + b.y;
+          } else {
+            d = "M " + (a.x - 108) + " " + a.y + " C " + (a.x - 145) + " " + a.y + ", " + (b.x + 145) + " " + b.y + ", " + (b.x + 108) + " " + b.y;
+          }
         } else if (e.type === "sibling") {
           d = "M " + a.x + " " + (a.y + 44) + " C " + a.x + " " + (a.y + 110) + ", " + b.x + " " + (b.y + 110) + ", " + b.x + " " + (b.y + 44);
         } else {
