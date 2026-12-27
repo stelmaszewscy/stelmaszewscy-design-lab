@@ -11,7 +11,15 @@
   var before = headings.find(function (h) {
     return /^(Powiązane rody i miejsca|Dzieci Jana i Ewy|Źródła)$/.test(h.textContent.trim());
   });
-  if (before) app.insertBefore(section, before);
+  if (before) {
+    // The matching heading may be nested (e.g. inside the children box).
+    // insertBefore requires a direct child of app, so climb to that child.
+    var anchor = before;
+    while (anchor.parentElement && anchor.parentElement !== app) {
+      anchor = anchor.parentElement;
+    }
+    app.insertBefore(section, anchor);
+  }
   else {
     var nav = app.querySelector(".nav");
     if (nav) app.insertBefore(section, nav);
