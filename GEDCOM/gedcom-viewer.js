@@ -106,41 +106,73 @@
       }
     });
     edges = edges.filter(function (e) { return nodes[e.a] && nodes[e.b]; });
+    // Build explicit family units from the GEDCOM FAM records. A family is
+    // the relationship hub; children are never connected to one another.
+    var familyUnits = [];
+    Object.keys(families).forEach(function (fid) {
+      var f = families[fid];
+      var parents = [f.husband, f.wife].filter(function (id) { return id && nodes[id]; });
+      var children = (f.children || []).filter(function (id) { return nodes[id]; });
+      if (parents.length && children.length) {
+        familyUnits.push({ id: fid, parents: parents, children: children });
+      }
+    });
+
+    // Lay out each generation from the root outwards. Ordering is based on
+    // the center of the connected family in the adjacent generation, rather
+    // than alphabetical order. Parents sharing children consequently remain
+    // together as a couple, and sibling groups stay beneath their family.
     var generations = {};
     Object.keys(nodes).forEach(function (id) {
       var g = nodes[id].gen;
       (generations[g] || (generations[g] = [])).push(id);
     });
-    var levels = Object.keys(generations).map(Number).sort(function (a, b) { return a - b; });
-    levels.forEach(function (g) {
-      var arr = generations[g];
-      arr.sort(function (a, b) {
-        var pa = nodes[a].person, pb = nodes[b].person;
-        return pa.name.localeCompare(pb.name, "pl");
+    var levels = Object.keys(generations).map(Number);
+    function linkedInLevel(id, targetLevel) {
+      var linked = [];
+      edges.forEach(function (e) {
+        if (e.a === id && nodes[e.b] && nodes[e.b].gen === targetLevel) linked.push(e.b);
+        else if (e.b === id && nodes[e.a] && nodes[e.a].gen === targetLevel) linked.push(e.a);
       });
-      // Keep related branches adjacent by ordering each generation around its parents.
-      if (g !== Math.min.apply(null, levels)) {
-        var previous = generations[g - 1] || [];
-        var previousOrder = {};
-        previous.forEach(function (id, i) { previousOrder[id] = i; });
-        function barycenter(id) {
-          var linked = edges.filter(function (e) {
-            return e.type === "parent" && e.b === id && nodes[e.a] && nodes[e.a].gen === g - 1;
-          }).map(function (e) { return previousOrder[e.a]; }).filter(function (x) { return x !== undefined; });
-          return linked.length ? linked.reduce(function (a, b) { return a + b; }, 0) / linked.length : 999999;
+      return Array.from(new Set(linked));
+    }
+    function familyRole(id, targetLevel) {
+      var role = 1;
+      familyUnits.forEach(function (unit) {
+        if (unit.parents.indexOf(id) < 0) return;
+        var hasTargetChild = unit.children.some(function (child) { return nodes[child].gen === targetLevel; });
+        if (hasTargetChild) role = Math.min(role, unit.parents[0] === id ? 0 : 1);
+      });
+      return role;
+    }
+    function placeLevel(g) {
+      var arr = generations[g];
+      var innerLevel = g < 0 ? g + 1 : g - 1;
+      if (!generations[innerLevel]) innerLevel = 0;
+      arr.sort(function (a, b) {
+        function score(id) {
+          var linked = linkedInLevel(id, innerLevel);
+          if (!linked.length) return 0;
+          return linked.reduce(function (sum, other) { return sum + nodes[other].x; }, 0) / linked.length;
         }
-        arr.sort(function (a, b) {
-          var diff = barycenter(a) - barycenter(b);
-          return diff || nodes[a].person.name.localeCompare(nodes[b].person.name, "pl");
-        });
-      }
+        var delta = score(a) - score(b);
+        if (Math.abs(delta) > 0.01) return delta;
+        var roleDelta = familyRole(a, innerLevel) - familyRole(b, innerLevel);
+        if (roleDelta) return roleDelta;
+        return nodes[a].person.name.localeCompare(nodes[b].person.name, "pl");
+      });
       var rootIndex = g === 0 ? arr.indexOf(rootId) : -1;
       arr.forEach(function (id, i) {
-        nodes[id].x = (rootIndex >= 0 ? i - rootIndex : i - (arr.length - 1) / 2) * 280;
+        nodes[id].x = (rootIndex >= 0 ? i - rootIndex : i - (arr.length - 1) / 2) * 252;
         nodes[id].y = g * 190;
       });
-    });
-    return { nodes: nodes, edges: edges };
+    }
+    if (generations[0]) placeLevel(0);
+    var upLevels = levels.filter(function (g) { return g < 0; }).sort(function (a, b) { return b - a; });
+    var downLevels = levels.filter(function (g) { return g > 0; }).sort(function (a, b) { return a - b; });
+    upLevels.forEach(placeLevel);
+    downLevels.forEach(placeLevel);
+    return { nodes: nodes, edges: edges, familyUnits: familyUnits };
   }
   function init(opts) {
     var host = typeof opts.container === "string" ? document.querySelector(opts.container) : opts.container;
