@@ -3,9 +3,9 @@
   "use strict";
   function parse(text) {
     var roots = [], stack = [];
-    String(text || "").replace(/^\\uFEFF/, "").split(/\\r?\\n/).forEach(function (line, index) {
+    String(text || "").replace(/^\uFEFF/, "").split(/\r?\n/).forEach(function (line, index) {
       if (!line.trim()) return;
-      var m = line.match(/^(\\d+)\\s+(?:(@[^@]+@)\\s+)?([A-Za-z0-9_]+)(?:\\s(.*))?$/);
+      var m = line.match(/^(\d+)\s+(?:(@[^@]+@)\s+)?([A-Za-z0-9_]+)(?:\s(.*))?$/);
       if (!m) return;
       var level = Number(m[1]), node = { level: level, id: m[2] || null, tag: m[3].toUpperCase(), value: m[4] || "", children: [], line: index + 1 };
       while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
@@ -19,7 +19,7 @@
       if (!n) return "";
       var out = n.value || "";
       (n.children || []).forEach(function (c) {
-        if (c.tag === "CONT") out += "\\n" + textValue(c);
+        if (c.tag === "CONT") out += "\n" + textValue(c);
         else if (c.tag === "CONC") out += textValue(c);
       });
       return out.trim();
@@ -31,8 +31,8 @@
     }
     function cleanName(raw) {
       var surname = "", given = raw || "";
-      var sm = given.match(/\\/(.*?)\\/);
-      if (sm) { surname = sm[1].trim(); given = given.replace(sm[0], " ").replace(/\\s+/g, " ").trim(); }
+      var sm = given.match(/\/(.*?)\/);
+      if (sm) { surname = sm[1].trim(); given = given.replace(sm[0], " ").replace(/\s+/g, " ").trim(); }
       return { given: given, surname: surname, display: (given + " " + surname).trim() || "Osoba bez imienia" };
     }
     var individuals = {}, families = {};
