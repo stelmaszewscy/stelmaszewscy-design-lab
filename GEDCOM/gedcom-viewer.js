@@ -54,28 +54,32 @@
         frontier = Array.from(new Set(next));
       }
     }
-    if (mode === "descendants" || mode === "all") {
-      var down = [rootId];
-      for (var d = 1; d <= depth; d++) {
-        var dn = [];
-        down.forEach(function (id) {
-          if (isCollapsed(id, "down")) return;
-          var p = people[id];
-          (p ? p.fams : []).forEach(function (fid) {
-            var f = families[fid]; if (!f) return;
-            if (f.husband && f.wife) spouse(f.husband, f.wife, d - 1, fid);
-            f.children.forEach(function (cid) {
-              if (!people[cid]) return;
-              add(cid, d);
-              if (f.husband) edge(f.husband, cid, "parent", fid);
-              if (f.wife) edge(f.wife, cid, "parent", fid);
-              if (!f.husband && !f.wife) edge(id, cid, "parent", fid);
-              dn.push(cid);
-            });
+    // Descendant branches can be opened from any visible person, including
+    // ancestors. This is essential for exploring children of an ancestor's
+    // other marriages without switching the whole chart to descendants mode.
+    var down = Object.keys(nodes).filter(function (id) {
+      return !isCollapsed(id, "down") &&
+        (mode === "descendants" || mode === "all" || mode === "ancestors");
+    });
+    for (var d = 1; d <= depth && down.length; d++) {
+      var dn = [];
+      down.forEach(function (id) {
+        if (isCollapsed(id, "down")) return;
+        var p = people[id], parentGen = nodes[id].gen;
+        (p ? p.fams : []).forEach(function (fid) {
+          var f = families[fid]; if (!f) return;
+          if (f.husband && f.wife) spouse(f.husband, f.wife, parentGen, fid);
+          (f.children || []).forEach(function (cid) {
+            if (!people[cid]) return;
+            add(cid, parentGen + 1);
+            if (f.husband) edge(f.husband, cid, "parent", fid);
+            if (f.wife) edge(f.wife, cid, "parent", fid);
+            if (!f.husband && !f.wife) edge(id, cid, "parent", fid);
+            dn.push(cid);
           });
         });
-        down = Array.from(new Set(dn));
-      }
+      });
+      down = Array.from(new Set(dn));
     }
     // Show the root's parents and siblings as one family group.
     var root = people[rootId];
@@ -200,7 +204,13 @@
     });
     [["ancestors", "Przodkowie"], ["descendants", "Potomkowie"], ["all", "Całe drzewo"]].forEach(function (m, i) {
       var b = html("button", "gedcom-mode" + (i === 0 ? " active" : ""), m[1]); b.type = "button";
-      b.addEventListener("click", function () { mode = m[0]; modes.querySelectorAll("button").forEach(function (x) { x.classList.toggle("active", x === b); }); draw(); });
+      b.addEventListener("click", function () {
+        mode = m[0];
+        collapsed[rootId + "|up"] = mode === "descendants";
+        collapsed[rootId + "|down"] = mode === "ancestors";
+        modes.querySelectorAll("button").forEach(function (x) { x.classList.toggle("active", x === b); });
+        draw();
+      });
       modes.appendChild(b);
     });
     section.appendChild(toolbar); section.appendChild(modes);
@@ -327,7 +337,7 @@
         g.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); showDetails(p); } });
         function expander(side, x, y, label) {
           var has = side === "up" ? (p.famc || []).length > 0 : (p.fams || []).length > 0;
-          if (!has || (side === "up" && mode === "descendants") || (side === "down" && mode === "ancestors")) return;
+          if (!has || (side === "up" && mode === "descendants")) return;
           var key = id + "|" + side, folded = !!collapsed[key];
           var control = svgEl("g", { class: "gedcom-expander " + (folded ? "collapsed" : "expanded"), transform: "translate(" + x + " " + y + ")", role: "button", tabindex: "0", "aria-label": (folded ? "Rozwiń " : "Zwiń ") + (side === "up" ? "przodków" : "potomków") });
           control.appendChild(svgEl("circle", { cx: 0, cy: 0, r: 12 }));
@@ -413,7 +423,9 @@
           collapsed[id + "|down"] = true;
         });
         collapsed[rootId + "|up"] = false;
-        collapsed[rootId + "|down"] = false;
+        // The default ancestors view stays focused on the direct lineage.
+        // Descendant families of ancestors are opened deliberately with +.
+        collapsed[rootId + "|down"] = true;
         draw();
       })
       .catch(function (err) { status.className = "gedcom-status error"; status.textContent = "Nie udało się wczytać drzewa: " + err.message; });
