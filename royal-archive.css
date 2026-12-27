@@ -259,3 +259,11 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
   .tree-card, .anc-card, .sosa-pair { color:#000 !important; background:#fff !important; }
   .tree-card-name, .anc-name { color:#000 !important; }
 }
+
+@media screen {
+  .wrap > #app > h2 { margin:46px 0 14px !important; }
+  .wrap > #app > .panel > h2,
+  .wrap > #app > .panel > .tree > h2 { margin:0 0 18px !important; }
+  .wrap > #app > .panel + .panel { margin-top:38px !important; }
+  .wrap > #app > .tree-generation + .tree-generation { margin-top:30px !important; }
+}
