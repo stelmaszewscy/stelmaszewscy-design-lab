@@ -43,6 +43,7 @@ try {
             fallbacks: document.querySelectorAll(".portrait-fallback").length,
             hasMainCss: links.some(href => href.startsWith("style.css")),
             hasPrintCss: links.some(href => href.startsWith("druk.css")),
+            cssRuleCounts: [...document.styleSheets].map(sheet => { try { return sheet.cssRules.length; } catch { return -1; } }),
           };
         }, { selector: item.ready });
 
@@ -50,6 +51,7 @@ try {
         if (result.count < item.min) errors.push("za mało elementów kontrolnych: " + result.count);
         if (item.expectedFallbacks && result.fallbacks < item.expectedFallbacks) errors.push("brak oczekiwanych placeholderów zdjęć: " + result.fallbacks);
         if (!result.hasMainCss || !result.hasPrintCss) errors.push("brak jednego z dwóch arkuszy CSS");
+        if (result.cssRuleCounts.length < 2 || result.cssRuleCounts.some(count => count < 1)) errors.push("arkusz CSS nie został poprawnie sparsowany: " + result.cssRuleCounts.join(","));
 
         await page.emulateMedia({ media: "print" });
         const pdf = await page.pdf({ format: "A4", printBackground: true });
