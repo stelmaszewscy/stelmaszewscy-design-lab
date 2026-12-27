@@ -121,7 +121,7 @@
     var modes = html("div", "gedcom-modes");
     var viewport = html("div", "gedcom-viewport");
     viewport.setAttribute("aria-label", "Interaktywne drzewo genealogiczne");
-    var svg = svgEl("svg", { class: "gedcom-svg", role: "img", "aria-label": "Drzewo genealogiczne" });
+    var svg = svgEl("svg", { class: "gedcom-svg", role: "img", "aria-label": "Drzewo genealogiczne", preserveAspectRatio: "none" });
     var world = svgEl("g", { class: "gedcom-world" }); svg.appendChild(world); viewport.appendChild(svg);
     var detail = html("aside", "gedcom-detail"); detail.setAttribute("aria-live", "polite");
     detail.appendChild(html("p", "gedcom-detail-empty", "Kliknij osobę w drzewie, aby zobaczyć dostępne informacje."));
@@ -178,7 +178,7 @@
       }
       if (p.deceased && p.occupation) lines.push(["Zawód", p.occupation]);
       lines.forEach(function (x) { var row = html("p", "gedcom-detail-row"); row.appendChild(html("b", "", x[0] + ": ")); row.appendChild(document.createTextNode(x[1])); detail.appendChild(row); });
-      var card = (window.OSOBY || []).find(function (x) { return x.gedcomId === p.id || x.id === p.id; });
+      var mappedId = (opts.people || {})[p.id] || (p.id === rootId ? opts.personId : null);\n      var card = (window.OSOBY || []).find(function (x) { return x.id === mappedId || x.gedcomId === p.id; });
       if (card) { var a = html("a", "gedcom-person-link", "Otwórz kartę osoby →"); a.href = "osoba.html?id=" + encodeURIComponent(card.id); detail.appendChild(a); }
     }
     function draw() {
@@ -220,7 +220,7 @@
         draw();
       })
       .catch(function (err) { status.className = "gedcom-status error"; status.textContent = "Nie udało się wczytać drzewa: " + err.message; });
-    document.addEventListener("fullscreenchange", function () { setTimeout(fit, 100); });
+    document.addEventListener("fullscreenchange", function () { setTimeout(function () { var r = viewport.getBoundingClientRect(); svg.setAttribute("viewBox", "0 0 " + Math.max(1, r.width) + " " + Math.max(1, r.height)); fit(); }, 120); });\n    global.addEventListener("resize", function () { var r = viewport.getBoundingClientRect(); svg.setAttribute("viewBox", "0 0 " + Math.max(1, r.width) + " " + Math.max(1, r.height)); fit(); });
     return { element: section };
   }
   global.GedcomViewer = { init: init };
