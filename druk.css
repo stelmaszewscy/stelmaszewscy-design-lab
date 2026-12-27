@@ -38,3 +38,33 @@ footer{margin-top:18px;font-size:9pt}footer::after{content:' \00B7  Adam Stelmas
   .tree-card { border:1px solid #777 !important; border-left:4px solid #555 !important; padding:7px 9px !important; }
   .tree-card-num { border:1px solid #555 !important; background:#fff !important; color:#000 !important; }
 }
+
+/* Family tree print layout: keep each visible genealogy card together.
+   Sibling accordions stay collapsed for print; expanding every list made a
+   single lineage card taller than a page and forced the browser to slice it. */
+@media print {
+  body:has(ol.chain) ol.chain { padding-left:0 !important; }
+  body:has(ol.chain) ol.chain::before,
+  body:has(ol.chain) ol.chain > li::before { display:none !important; }
+  body:has(ol.chain) ol.chain > li {
+    position:static !important; display:block !important; width:100% !important;
+    margin:0 0 8mm !important; padding:4mm !important;
+    break-inside:avoid !important; page-break-inside:avoid !important;
+    overflow:visible !important;
+  }
+  body:has(ol.chain) ol.chain details { display:block !important; }
+  body:has(ol.chain) ol.chain details:not([open]) > :not(summary) { display:none !important; }
+  body:has(ol.chain) ol.chain summary { break-after:avoid !important; page-break-after:avoid !important; }
+  body:has(ol.chain) .marriages { display:block !important; }
+  body:has(ol.chain) .marriage-card,
+  body:has(ol.chain) .stel-child,
+  body:has(ol.chain) .sib li,
+  body:has(ol.chain) .marriage-children li {
+    display:block !important; width:100% !important; max-width:100% !important;
+    break-inside:avoid !important; page-break-inside:avoid !important;
+    overflow:visible !important; transform:none !important;
+  }
+  body:has(ol.chain) .marriage-card { margin:0 0 3mm !important; }
+  body:has(ol.chain) .stel-branch { display:block !important; }
+  body:has(ol.chain) .stel-child { margin:0 0 4mm !important; }
+}
