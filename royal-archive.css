@@ -177,30 +177,85 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
 }
 
 
-/* Follow-up polish: homepage rhythm and spouse-side Sosa generations. */
+
+
+/* Layout corrections: consistent section rhythm and Sosa-style spouse ancestors. */
 @media screen {
-  body:has(.ticker) .wrap > h2 { margin-top: 48px; }
-  body:has(.ticker) #rody,
-  body:has(.ticker) #stelmaszewscy { margin-top: 52px; padding-top: 1px; }
-  body:has(.ticker) #rody h2,
-  body:has(.ticker) #stelmaszewscy h2 { margin-top: 0; }
+  /* Other pages: give top-level sections and adjacent content panels room to breathe. */
+  body:not(:has(.ticker)) .wrap > h2 { margin-top: 48px; margin-bottom: 14px; }
+  body:not(:has(.ticker)) .wrap > .role + h1 { margin-top: 12px; }
+  body:not(:has(.ticker)) .wrap > .lead + h2,
+  body:not(:has(.ticker)) .wrap > p + h2 { margin-top: 46px; }
+  body:has(.hero) #app > .panel + .panel { margin-top: 38px !important; }
+  body:has(.hero) .panel > h2 { margin-bottom: 18px !important; }
   body:has(.hero) .tree-generation { margin: 24px 0 30px !important; }
-  body:has(.hero) .tree-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 12px !important; }
-  body:has(.hero) .tree-card {
-    display:flex !important; flex-direction:column; justify-content:center;
-    min-height:112px; padding:14px 16px !important; overflow-wrap:anywhere;
-    background:linear-gradient(145deg,#263e52,#14283d) !important;
-    border:1px solid #a58a58 !important; border-left:5px solid #d7b275 !important;
-    border-radius:5px; color:#f5e8d5 !important; box-shadow:0 8px 20px #060d18 !important;
+  body:has(.hero) .tree-grid {
+    display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    align-items:stretch; gap:12px !important;
   }
-  body:has(.hero) .tree-card.unknown { background:#182a3d !important; border-style:dashed !important; border-left-style:solid !important; }
-  body:has(.hero) .tree-card-name { color:#fff0d7 !important; font:700 clamp(1rem,1.8vw,1.25rem)/1.3 Georgia,serif !important; }
-  body:has(.hero) .tree-card-num { background:#e7c17f !important; color:#122237 !important; font-size:.78rem !important; }
-  body:has(.hero) .tree-card-meta { color:#e9d9c2 !important; font:.82rem/1.45 'Courier New',monospace !important; }
+  /* Match the compact Sosa ancestor-node treatment, not the larger decorative family tiles. */
+  body:has(.hero) .tree-card {
+    position:relative !important; display:block !important; min-width:0; min-height:0;
+    padding:12px 34px 12px 14px !important; overflow-wrap:anywhere;
+    background:#20374b !important; color:#f4e7d3 !important;
+    border:1px solid #a58a58 !important; border-left:4px solid #d7ac60 !important;
+    border-radius:3px !important; box-shadow:0 5px 15px #060d18 !important;
+  }
+  body:has(.hero) .tree-card.unknown {
+    background:#17293a !important; border:1px dashed #9a8a6f !important;
+    border-left:4px solid #d7ac60 !important; opacity:1 !important;
+  }
+  body:has(.hero) .tree-card-top { display:block !important; }
+  body:has(.hero) .tree-card-name {
+    display:block; color:#fff0d7 !important; font:700 1rem/1.3 Georgia,serif !important;
+    text-decoration:underline; text-decoration-color:#d7ac60; text-underline-offset:3px;
+  }
+  body:has(.hero) .tree-card-num {
+    position:absolute; top:7px; right:7px; padding:1px 5px !important;
+    border-radius:3px !important; background:#e7c27f !important; color:#0c1a2b !important;
+    font:700 .68rem 'Courier New',monospace !important;
+  }
+  body:has(.hero) .tree-card-meta {
+    margin-top:7px !important; color:#e8d7bc !important;
+    font:400 .76rem/1.4 'Courier New',monospace !important;
+  }
   @media(max-width:600px) {
     body:has(.hero) .tree-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; }
-    body:has(.hero) .tree-card { min-height:100px; padding:10px 9px !important; }
-    body:has(.hero) .tree-card-name { font-size:.95rem !important; }
-    body:has(.hero) .tree-card-meta { font-size:.72rem !important; }
+    body:has(.hero) .tree-card { padding:10px 29px 10px 10px !important; }
+    body:has(.hero) .tree-card-name { font-size:.9rem !important; }
+    body:has(.hero) .tree-card-meta { font-size:.68rem !important; }
   }
+}
+
+/* Print: avoid grid/flex fragmentation; print each information card as an indivisible block. */
+@media print {
+  .anc-grid, .tree-grid, .couple, .marriages, .sosa-pair-members {
+    display:block !important; min-width:0 !important; width:100% !important;
+  }
+  .sosa-pair, .anc-card, .tree-card, .marriage-card, .stel-child, .lg, .stat, .card,
+  .place-panel, .quote, .box, .person, .person-head, .kids, ol.chain > li,
+  .sib li, .gl li {
+    display:table !important; width:100% !important; max-width:100% !important;
+    table-layout:fixed !important; break-inside:avoid !important;
+    page-break-inside:avoid !important; -webkit-column-break-inside:avoid !important;
+    overflow:visible !important; transform:none !important;
+  }
+  .tree-generation, .panel, .anc-grid, .tree-grid, .couple, .marriages {
+    break-inside:auto !important; page-break-inside:auto !important;
+    overflow:visible !important; transform:none !important;
+  }
+  .tree-generation { margin:10px 0 14px !important; }
+  .tree-generation h3 { break-after:avoid !important; page-break-after:avoid !important; }
+  .tree-card, .anc-card { margin:0 0 7px !important; }
+  .sosa-pair { margin:0 0 8px !important; }
+  .sosa-pair-members { display:block !important; }
+  .sosa-pair .anc-card { margin:0 0 5px !important; }
+  .couple > .person { margin:0 0 10px !important; }
+  .person-head { display:table !important; }
+  .tree-grid > .tree-card { display:table !important; }
+  .anc-grid > .sosa-pair { display:table !important; }
+  .panel { padding:8px !important; margin:8px 0 !important; }
+  .tree-card-num { position:absolute !important; }
+  .tree-card, .anc-card, .sosa-pair { color:#000 !important; background:#fff !important; }
+  .tree-card-name, .anc-name { color:#000 !important; }
 }
