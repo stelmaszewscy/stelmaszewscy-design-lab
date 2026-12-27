@@ -2,6 +2,6 @@
 window.GEDCOM_CONFIG = {
   "jan-stelmaszewski": {
     file: "GEDCOM/jan-stelmaszewski.ged",
-    root: "@I1@"
+    root: "@I1@",\n    personId: "jan-stelmaszewski",\n    people: { "@I1@": "jan-stelmaszewski" }
   }
 };
