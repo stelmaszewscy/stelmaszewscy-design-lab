@@ -32,6 +32,7 @@ try {
       try {
         await page.goto(base + item.path, { waitUntil: "networkidle", timeout: 30000 });
         await page.waitForSelector(item.ready, { timeout: 15000 });
+        if (item.expectedSchemeNodes) await page.locator("#schematBox").evaluate(box => { box.open = true; });
         if (item.expectedFallbacks) {
           await page.waitForFunction(count => document.querySelectorAll(".portrait-fallback").length >= count, item.expectedFallbacks);
         }
