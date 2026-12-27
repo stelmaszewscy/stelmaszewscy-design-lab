@@ -734,3 +734,51 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
     max-width:140px;
   }
 }
+
+/* Full-width ancestry layout: carry the available width through every
+   nested generation, and let the eight great-grandparent cards use their
+   complete column instead of being capped at a narrow fixed maximum. */
+@media screen and (min-width:700px) {
+  #schematBox,
+  #schematBox .schemat-inner,
+  #schematBox .schemat {
+    display:block;
+    width:100%;
+    max-width:none;
+    box-sizing:border-box;
+  }
+  #schematBox .schemat > ul {
+    display:flex;
+    width:100%;
+    min-width:100%;
+    flex:1 1 100%;
+    justify-content:stretch;
+    box-sizing:border-box;
+  }
+  #schematBox .schemat ul ul {
+    display:flex;
+    width:100%;
+    min-width:100%;
+    flex:1 1 100%;
+    align-self:stretch;
+    justify-content:stretch;
+    box-sizing:border-box;
+  }
+  #schematBox .schemat li {
+    flex:1 1 0;
+    width:auto;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  #schematBox .schemat li li li .sbox {
+    width:100%;
+    max-width:none;
+    min-width:0;
+    padding:7px 4px;
+    font-size:.78rem;
+    line-height:1.25;
+    overflow-wrap:normal;
+    word-break:normal;
+    hyphens:auto;
+  }
+}
