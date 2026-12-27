@@ -1,0 +1,35 @@
+/* GEDCOM viewer — Royal Archive theme; isolated gedcom-* namespace. */
+.gedcom-section{margin:38px 0 30px;padding:20px;background:rgba(220,203,165,.72);border:2px solid var(--line,#6b4f2a);box-shadow:5px 5px 0 var(--shadow,rgba(40,25,10,.25));}
+.gedcom-heading h2{margin:0 0 3px;border:0;padding:0;font-size:1.75rem;}
+.gedcom-subtitle{margin:0 0 14px;font: .75rem "Courier New",monospace;overflow-wrap:anywhere;color:var(--red,#8b1e1e);}
+.gedcom-toolbar,.gedcom-modes{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0;}
+.gedcom-button,.gedcom-mode{border:1px solid var(--line,#6b4f2a);background:var(--paper,#e9dcc0);color:var(--ink,#2b1d12);padding:7px 11px;font: .78rem "Courier New",monospace;cursor:pointer;}
+.gedcom-button:hover,.gedcom-mode:hover,.gedcom-mode.active{background:var(--ink,#2b1d12);color:var(--paper,#e9dcc0);}
+.gedcom-viewport{position:relative;width:100%;height:520px;overflow:hidden;border:1px solid var(--line,#6b4f2a);background:rgba(245,237,218,.82);touch-action:none;cursor:grab;}
+.gedcom-viewport:active{cursor:grabbing;}
+.gedcom-svg{display:block;width:100%;height:100%;user-select:none;}
+.gedcom-edge{stroke:#92764b;stroke-width:2;fill:none;opacity:.85;}
+.gedcom-edge.spouse{stroke:#8b1e1e;stroke-dasharray:5 4;stroke-width:1.7;}
+.gedcom-edge.sibling{stroke:#a97c20;stroke-dasharray:3 4;}
+.gedcom-card{fill:#f4ead2;stroke:#80633a;stroke-width:1.3;filter:drop-shadow(2px 3px 1px rgba(40,25,10,.18));}
+.gedcom-node.root .gedcom-card{fill:#e7d3a8;stroke:#8b1e1e;stroke-width:2.5;}
+.gedcom-node{cursor:pointer;outline:none;}
+.gedcom-node:focus .gedcom-card,.gedcom-node:hover .gedcom-card{stroke:#8b1e1e;stroke-width:2.8;}
+.gedcom-name{font: bold 13px Georgia,serif;text-anchor:middle;fill:#2b1d12;}
+.gedcom-meta{font:10px "Courier New",monospace;text-anchor:middle;fill:#6b4f2a;}
+.gedcom-detail{margin-top:12px;padding:12px 15px;border-left:4px solid var(--gold,#a97c20);background:rgba(233,220,192,.65);min-height:54px;}
+.gedcom-detail h3{margin:0 0 5px;font-size:1.1rem;}
+.gedcom-detail-row{margin:3px 0;font-size:.9rem;}
+.gedcom-detail-empty{margin:0;font-style:italic;font-size:.9rem;}
+.gedcom-person-link{display:inline-block;margin-top:8px;color:var(--red,#8b1e1e);font-weight:bold;}
+.gedcom-status{margin:9px 0 0;font: .72rem "Courier New",monospace;color:#5a482d;}
+.gedcom-status.error{color:#8b1e1e;font-weight:bold;}
+.gedcom-section:fullscreen{margin:0;padding:18px;background:#e9dcc0;display:flex;flex-direction:column;min-height:100vh;}
+.gedcom-section:fullscreen .gedcom-viewport{height:auto;flex:1;min-height:300px;}
+@media(max-width:600px){
+ .gedcom-section{padding:12px;margin:28px 0;}
+ .gedcom-viewport{height:420px;}
+ .gedcom-button,.gedcom-mode{padding:8px 9px;font-size:.72rem;}
+ .gedcom-detail{padding:10px;}
+}
+@media print{.gedcom-section{break-inside:avoid;display:none!important;}}
