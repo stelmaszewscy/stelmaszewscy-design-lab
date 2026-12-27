@@ -693,3 +693,81 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
 /* Zachowanie tła po scaleniu arkuszy stron: każda podstrona zachowuje własny wariant. */
 
 @media screen { body:has(.ticker){background:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.18),transparent 55%),radial-gradient(ellipse at 80% 90%,rgba(0,0,0,.18),transparent 55%),repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 4px),var(--paper)} body:has(.ped){background:var(--paper)} }
+
+/* Structural fixes: keep the map card and the next section in normal flow,
+   and give the family tree enough width for all eight terminal branches. */
+@media screen {
+  .map-box { display: flow-root; margin-bottom: 12px; }
+  .place-panel {
+    display: flow-root;
+    clear: both;
+    margin-bottom: 28px;
+  }
+  #rody {
+    display: flow-root;
+    position: relative;
+    clear: both;
+    margin: 0;
+    padding: 26px 0 0;
+    isolation: isolate;
+  }
+  #rody > h2 { margin-top: 0; }
+  #rody > p { margin: 10px 0 16px; }
+
+  .schemat-box { display: block; }
+  .schemat-inner { min-width: 0; }
+}
+@media screen and (min-width: 700px) {
+  .schemat {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 12px 4px 22px;
+    overscroll-behavior-x: contain;
+  }
+  .schemat > ul {
+    display: flex;
+    width: 100%;
+    min-width: 1040px;
+    justify-content: center;
+    position: relative;
+    padding-top: 0;
+  }
+  .schemat > ul > li {
+    display: flex;
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+  }
+  .schemat ul ul {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    position: relative;
+    padding-top: 24px;
+  }
+  .schemat li {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 24px 6px 0;
+  }
+  .schemat li li li .sbox {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 8px 5px;
+    font-size: .78rem;
+    overflow-wrap: anywhere;
+  }
+  .schemat li li .sbox { max-width: 230px; }
+  .schemat .sbox { width: 100%; max-width: 260px; }
+}
+@media screen and (max-width: 699px) {
+  #rody { padding-top: 22px; }
+  .place-panel { margin-bottom: 22px; }
+}
