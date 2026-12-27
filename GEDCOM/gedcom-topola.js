@@ -388,16 +388,6 @@
               details: { fontSize: 11, lineHeight: 14, align: "center" }
             }
           },
-          overrideCss: [
-            "{scope} .stelma-box .background { fill: #dccba5; }",
-            "{scope} .stelma-box .frame { fill: none; stroke: #6b4f2a; stroke-width: 1.6px; }",
-            "{scope} .stelma-box text { fill: #2b1d12; }",
-            "{scope} .person-region.is-root .stelma-box .background { fill: #2b1d12; }",
-            "{scope} .person-region.is-root .stelma-box text { fill: #e9dcc0; }",
-            "{scope} .person-region.is-root .stelma-box .frame { stroke: #8b1e1e; stroke-width: 2.5px; }",
-            "{scope} .link { stroke: #80633a; }",
-            "{scope} .expander { cursor: pointer; }"
-          ].join("\n"),
           expanderLabel: function (info) {
             var subject = info.slot === "children" ? "potomków" : "przodków";
             return (info.state === "plus" ? "Rozwiń " : "Zwiń ") + subject;
@@ -419,7 +409,7 @@
         }
       });
 
-      svg.style.visibility = "hidden";
+      section.classList.add("gedcom-is-loading");
       var first = chart.update({ startIndi: rootId, baseGeneration: 0, collapsed: new Set() }, { animate: false });
       layout = first.layout;
       collapsed = initialCollapsed(layout, currentMode);
