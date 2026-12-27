@@ -242,7 +242,11 @@
           var sy = a.y + 48, ey = b.y - 48, mid = (sy + ey) / 2;
           d = "M " + a.x + " " + sy + " C " + a.x + " " + mid + ", " + b.x + " " + mid + ", " + b.x + " " + ey;
         }
-        world.appendChild(svgEl("path", { d: d, class: "gedcom-edge " + e.type }));
+        var edgePath = svgEl("path", { d: d, class: "gedcom-edge " + e.type });
+        if (typeof edgePath.animate === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          edgePath.animate([{ opacity: 0 }, { opacity: 0.9 }], { duration: 280, easing: "ease-out" });
+        }
+        world.appendChild(edgePath);
       });
       var nextPositions = {};
       ids.forEach(function (id) {
@@ -281,7 +285,7 @@
         expander("up", 0, -55);
         expander("down", 0, 55);
         var old = previousPositions[id];
-        if (typeof g.animate === "function") {
+        if (typeof g.animate === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           var from = old ? "translate(" + old.x + "px, " + old.y + "px)" : "translate(" + n.x + "px, " + (n.y + 18) + "px)";
           g.style.transformBox = "view-box";
           g.animate([{ transform: from, opacity: old ? 0.75 : 0 }, { transform: "translate(" + n.x + "px, " + n.y + "px)", opacity: 1 }], {
