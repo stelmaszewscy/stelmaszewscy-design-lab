@@ -1442,3 +1442,13 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
 
 
 .gedcom-topola.gedcom-is-loading .gedcom-svg{visibility:hidden;}
+
+/* Topola SVG theme overrides — wszystkie reguły prezentacji pozostają w style.css. */
+.gedcom-topola .stelma-box .background{fill:var(--paper2,#dccba5);}
+.gedcom-topola .stelma-box .frame{fill:none;stroke:var(--line,#6b4f2a);stroke-width:1.6px;}
+.gedcom-topola .stelma-box text{fill:var(--ink,#2b1d12);}
+.gedcom-topola .person-region.is-root .stelma-box .background{fill:var(--ink,#2b1d12);}
+.gedcom-topola .person-region.is-root .stelma-box text{fill:var(--paper,#e9dcc0);}
+.gedcom-topola .person-region.is-root .stelma-box .frame{stroke:var(--red,#8b1e1e);stroke-width:2.5px;}
+.gedcom-topola .link{stroke:var(--line,#80633a);}
+.gedcom-topola .expander{cursor:pointer;}
