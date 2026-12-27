@@ -123,4 +123,4 @@
   }
 })();
 
-window.addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true;});});
+window.addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=false;});});
