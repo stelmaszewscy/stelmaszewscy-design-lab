@@ -5,8 +5,9 @@
 .gedcom-toolbar,.gedcom-modes{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0;}
 .gedcom-button,.gedcom-mode{border:1px solid var(--line,#6b4f2a);background:var(--paper,#e9dcc0);color:var(--ink,#2b1d12);padding:7px 11px;font: .78rem "Courier New",monospace;cursor:pointer;}
 .gedcom-button:hover,.gedcom-mode:hover,.gedcom-mode.active{background:var(--ink,#2b1d12);color:var(--paper,#e9dcc0);}
-.gedcom-viewport{position:relative;width:100%;height:520px;overflow:hidden;border:1px solid var(--line,#6b4f2a);background:rgba(245,237,218,.82);touch-action:none;cursor:grab;}
+.gedcom-viewport{position:relative;width:100%;height:620px;overflow:hidden;overscroll-behavior:contain;border:1px solid var(--line,#6b4f2a);background:rgba(245,237,218,.82);touch-action:none;cursor:grab;}
 .gedcom-viewport:active{cursor:grabbing;}
+.gedcom-viewport{ -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
 .gedcom-svg{display:block;width:100%;height:100%;user-select:none;}
 .gedcom-edge{stroke:#92764b;stroke-width:2;fill:none;opacity:.85;}
 .gedcom-edge.spouse{stroke:#8b1e1e;stroke-dasharray:5 4;stroke-width:1.7;}
@@ -15,8 +16,8 @@
 .gedcom-node.root .gedcom-card{fill:#e7d3a8;stroke:#8b1e1e;stroke-width:2.5;}
 .gedcom-node{cursor:pointer;outline:none;}
 .gedcom-node:focus .gedcom-card,.gedcom-node:hover .gedcom-card{stroke:#8b1e1e;stroke-width:2.8;}
-.gedcom-name{font: bold 13px Georgia,serif;text-anchor:middle;fill:#2b1d12;}
-.gedcom-meta{font:10px "Courier New",monospace;text-anchor:middle;fill:#6b4f2a;}
+.gedcom-name{font: bold 15px Georgia,serif;text-anchor:middle;fill:#2b1d12;}
+.gedcom-meta{font:11px "Courier New",monospace;text-anchor:middle;fill:#6b4f2a;}
 .gedcom-detail{margin-top:12px;padding:12px 15px;border-left:4px solid var(--gold,#a97c20);background:rgba(233,220,192,.65);min-height:54px;}
 .gedcom-detail h3{margin:0 0 5px;font-size:1.1rem;}
 .gedcom-detail-row{margin:3px 0;font-size:.9rem;}
