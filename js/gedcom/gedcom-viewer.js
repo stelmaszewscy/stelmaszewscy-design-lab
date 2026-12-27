@@ -24,16 +24,16 @@
       else if (Math.abs(gen) < Math.abs(nodes[id].gen)) nodes[id].gen = gen;
       return nodes[id];
     }
-    function edge(a, b, type) {
+    function edge(a, b, type, familyId) {
       if (!a || !b || a === b || !nodes[a] || !nodes[b]) return;
-      var key = [a, b, type].join("|");
-      if (!edges.some(function (e) { return e.key === key; })) edges.push({ a: a, b: b, type: type, key: key });
+      var key = [a, b, type, familyId || ""].join("|");
+      if (!edges.some(function (e) { return e.key === key; })) edges.push({ a: a, b: b, type: type, familyId: familyId || null, key: key });
     }
-    function spouse(a, b, gen) {
+    function spouse(a, b, gen, familyId) {
       if (!a || !b || a === b || !people[a] || !people[b]) return;
       add(b, gen);
-      var key = [a, b].sort().join("|");
-      if (!spouseKeys[key]) { spouseKeys[key] = true; edge(a, b, "spouse"); }
+      var key = [a, b].sort().join("|") + "|" + (familyId || "");
+      if (!spouseKeys[key]) { spouseKeys[key] = true; edge(a, b, "spouse", familyId); }
     }
     add(rootId, 0);
     if (mode === "ancestors" || mode === "all") {
@@ -46,9 +46,9 @@
           (p ? p.famc : []).forEach(function (fid) {
             var f = families[fid]; if (!f) return;
             [f.husband, f.wife].forEach(function (pid) {
-              if (pid && people[pid]) { add(pid, -level); edge(pid, id, "parent"); next.push(pid); }
+              if (pid && people[pid]) { add(pid, -level); edge(pid, id, "parent", fid); next.push(pid); }
             });
-            if (f.husband && f.wife) spouse(f.husband, f.wife, -level);
+            if (f.husband && f.wife) spouse(f.husband, f.wife, -level, fid);
           });
         });
         frontier = Array.from(new Set(next));
@@ -63,13 +63,13 @@
           var p = people[id];
           (p ? p.fams : []).forEach(function (fid) {
             var f = families[fid]; if (!f) return;
-            if (f.husband && f.wife) spouse(f.husband, f.wife, d - 1);
+            if (f.husband && f.wife) spouse(f.husband, f.wife, d - 1, fid);
             f.children.forEach(function (cid) {
               if (!people[cid]) return;
               add(cid, d);
-              if (f.husband) edge(f.husband, cid, "parent");
-              if (f.wife) edge(f.wife, cid, "parent");
-              if (!f.husband && !f.wife) edge(id, cid, "parent");
+              if (f.husband) edge(f.husband, cid, "parent", fid);
+              if (f.wife) edge(f.wife, cid, "parent", fid);
+              if (!f.husband && !f.wife) edge(id, cid, "parent", fid);
               dn.push(cid);
             });
           });
@@ -83,10 +83,10 @@
       (root.famc || []).forEach(function (fid) {
         var f = families[fid]; if (!f) return;
         [f.husband, f.wife].forEach(function (pid) {
-          if (pid && people[pid]) { add(pid, -1); edge(pid, rootId, "parent"); }
+          if (pid && people[pid]) { add(pid, -1); edge(pid, rootId, "parent", fid); }
         });
         f.children.forEach(function (cid) {
-          if (cid !== rootId && people[cid]) { add(cid, 0); edge(rootId, cid, "sibling"); }
+          if (cid !== rootId && people[cid]) { add(cid, 0); }
         });
       });
     }
@@ -96,12 +96,12 @@
       if (mode === "descendants" || mode === "all") {
         (p.fams || []).forEach(function (fid) {
           var f = families[fid]; if (!f) return;
-          spouse(id, f.husband === id ? f.wife : f.husband, gen);
+          spouse(id, f.husband === id ? f.wife : f.husband, gen, fid);
         });
       }
       if ((mode === "ancestors" || mode === "all") && gen < 0) {
         (p.famc || []).forEach(function (fid) {
-          var f = families[fid]; if (f && f.husband && f.wife) spouse(f.husband, f.wife, gen);
+          var f = families[fid]; if (f && f.husband && f.wife) spouse(f.husband, f.wife, gen, fid);
         });
       }
     });
@@ -232,25 +232,51 @@
         minY = Math.min(minY, n.y - 72); maxY = Math.max(maxY, n.y + 72);
       });
       bounds = { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+      // A family is drawn as a shared bus. Children are not linked to each other.
+      var familyGroups = {};
       view.edges.forEach(function (e) {
-        var a = view.nodes[e.a], b = view.nodes[e.b], d;
-        if (e.type === "spouse") {
-          if (a.x <= b.x) {
-            d = "M " + (a.x + 108) + " " + a.y + " C " + (a.x + 145) + " " + a.y + ", " + (b.x - 145) + " " + b.y + ", " + (b.x - 108) + " " + b.y;
-          } else {
-            d = "M " + (a.x - 108) + " " + a.y + " C " + (a.x - 145) + " " + a.y + ", " + (b.x + 145) + " " + b.y + ", " + (b.x + 108) + " " + b.y;
-          }
-        } else if (e.type === "sibling") {
-          d = "M " + a.x + " " + (a.y + 44) + " C " + a.x + " " + (a.y + 110) + ", " + b.x + " " + (b.y + 110) + ", " + b.x + " " + (b.y + 44);
-        } else {
-          var sy = a.y + 48, ey = b.y - 48, mid = (sy + ey) / 2;
-          d = "M " + a.x + " " + sy + " C " + a.x + " " + mid + ", " + b.x + " " + mid + ", " + b.x + " " + ey;
+        if (e.type !== "parent") return;
+        var key = e.familyId || ("pair:" + [e.a, e.b].sort().join("|"));
+        var group = familyGroups[key] || (familyGroups[key] = { parents: {}, children: {} });
+        group.parents[e.a] = true;
+        group.children[e.b] = true;
+      });
+      var drawnCouples = {};
+      view.edges.forEach(function (e) {
+        if (e.type !== "spouse") return;
+        var a = view.nodes[e.a], b = view.nodes[e.b];
+        if (!a || !b) return;
+        var pairKey = [e.a, e.b].sort().join("|");
+        if (drawnCouples[pairKey]) return;
+        drawnCouples[pairKey] = true;
+        var left = a.x <= b.x ? a : b, right = a.x <= b.x ? b : a;
+        var spousePath = svgEl("path", {
+          d: "M " + (left.x + 108) + " " + left.y + " L " + (right.x - 108) + " " + right.y,
+          class: "gedcom-edge spouse"
+        });
+        world.appendChild(spousePath);
+      });
+      Object.keys(familyGroups).forEach(function (familyKey) {
+        var group = familyGroups[familyKey];
+        var parents = Object.keys(group.parents).map(function (id) { return view.nodes[id]; }).filter(Boolean);
+        var children = Object.keys(group.children).map(function (id) { return view.nodes[id]; }).filter(Boolean);
+        if (!parents.length || !children.length) return;
+        parents.sort(function (a, b) { return a.x - b.x; });
+        children.sort(function (a, b) { return a.x - b.x; });
+        var parentCenter = parents.reduce(function (sum, p) { return sum + p.x; }, 0) / parents.length;
+        var parentBottom = Math.max.apply(null, parents.map(function (p) { return p.y + 44; }));
+        var childTop = Math.min.apply(null, children.map(function (p) { return p.y - 44; }));
+        var busY = parentBottom + Math.max(26, (childTop - parentBottom) * 0.48);
+        var d = "M " + parentCenter + " " + parentBottom + " L " + parentCenter + " " + busY;
+        if (children.length > 1) d += " M " + children[0].x + " " + busY + " L " + children[children.length - 1].x + " " + busY;
+        children.forEach(function (child) {
+          d += " M " + child.x + " " + busY + " L " + child.x + " " + (child.y - 44);
+        });
+        var familyPath = svgEl("path", { d: d, class: "gedcom-edge family" });
+        if (typeof familyPath.animate === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          familyPath.animate([{ opacity: 0 }, { opacity: 0.9 }], { duration: 300, easing: "ease-out" });
         }
-        var edgePath = svgEl("path", { d: d, class: "gedcom-edge " + e.type });
-        if (typeof edgePath.animate === "function" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          edgePath.animate([{ opacity: 0 }, { opacity: 0.9 }], { duration: 280, easing: "ease-out" });
-        }
-        world.appendChild(edgePath);
+        world.appendChild(familyPath);
       });
       var nextPositions = {};
       ids.forEach(function (id) {
