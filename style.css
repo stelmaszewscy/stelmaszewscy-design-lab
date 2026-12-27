@@ -1102,3 +1102,101 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
   background: #8b1e1e !important;
   background-color: #8b1e1e !important;
 }
+
+
+/* Przywrócenie wcześniejszego, lekkiego układu mobilnego.
+   Mocna pergaminowa karta dotyczyła wyłącznie eksperymentu desktopowego. */
+@media screen and (max-width: 600px) {
+  #stelmaszewscy {
+    margin: 42px 0 34px !important;
+  }
+  #stelmaszewscy .stel-chapter {
+    max-width: 760px !important;
+    padding: 30px 18px !important;
+    border: 0 !important;
+    border-top: 4px double var(--line) !important;
+    border-bottom: 4px double var(--line) !important;
+    outline: 0 !important;
+    outline-offset: 0 !important;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(169,124,32,.12), transparent 58%),
+      linear-gradient(135deg, rgba(255,255,255,.16), transparent 55%) !important;
+    box-shadow: inset 0 0 0 1px rgba(107,79,42,.22) !important;
+  }
+  #stelmaszewscy .stel-chapter::before,
+  #stelmaszewscy .stel-chapter::after {
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    color: var(--gold) !important;
+    background: var(--paper) !important;
+    padding: 0 12px !important;
+    font-size: 15px !important;
+    letter-spacing: normal !important;
+    white-space: normal !important;
+  }
+  #stelmaszewscy .stel-chapter::before {
+    content: "✦" !important;
+    top: -13px !important;
+  }
+  #stelmaszewscy .stel-chapter::after {
+    content: "✦" !important;
+    bottom: -13px !important;
+  }
+  #stelmaszewscy .stel-chapter-number {
+    margin-top: 18px !important;
+    color: var(--line) !important;
+    font-size: .88rem !important;
+    font-weight: normal !important;
+  }
+  #stelmaszewscy .stel-chapter-ornament {
+    margin: 8px 0 2px !important;
+    font-size: 2rem !important;
+  }
+  #stelmaszewscy .stel-chapter h2 {
+    display: inline-block !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 0 8px !important;
+    border-bottom: 1px solid var(--gold) !important;
+    color: #d7b36a !important;
+    font-size: clamp(2rem, 5vw, 3.2rem) !important;
+    line-height: normal !important;
+    letter-spacing: .035em !important;
+    text-shadow: 0 1px 8px rgba(0,0,0,.24) !important;
+  }
+  #stelmaszewscy .stel-chapter-subtitle {
+    margin: 12px 0 0 !important;
+    color: var(--red) !important;
+    font-size: 1.08rem !important;
+  }
+  #stelmaszewscy .stel-chapter-copy {
+    max-width: 54ch !important;
+    margin: 18px auto 22px !important;
+    font-size: .94rem !important;
+    line-height: normal !important;
+  }
+  #stelmaszewscy a.stel-chapter-link {
+    display: inline-block !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 11px 20px !important;
+    border: 1px solid #c09a55 !important;
+    outline: 0 !important;
+    background: #14283c !important;
+    background-color: #14283c !important;
+    color: #f7e6bd !important;
+    -webkit-text-fill-color: #f7e6bd !important;
+    box-shadow: 2px 2px 0 #9c793d !important;
+    font-size: .82rem !important;
+    font-weight: normal !important;
+  }
+  #stelmaszewscy a.stel-chapter-link:hover,
+  #stelmaszewscy a.stel-chapter-link:focus-visible {
+    background: #8b1e1e !important;
+    background-color: #8b1e1e !important;
+    color: #fff3d6 !important;
+    -webkit-text-fill-color: #fff3d6 !important;
+  }
+}
