@@ -610,7 +610,7 @@ body:has(.hero) footer{color:#d9c6a7!important;border-color:#9c8154!important}
 /* merged: osoba-2.css */
 @media screen {
 /* Karty dzieci Jana i Ewy: layout only. Shared colors are in royal-archive.css and stelmaszewscy-cards.css. */
-*{box-sizing:border-box}
+
 body{margin:0;font-family:Georgia,'Times New Roman',serif;line-height:1.6}
 .wrap{max-width:1080px;margin:auto;padding:24px 18px 60px}
 .back{font:.82rem 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;border-block:3px double var(--line);padding:8px 4px;display:block;text-decoration:none}
@@ -651,18 +651,6 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
   body:has(.hero) .panel > h2 { margin-bottom: 18px !important; }
   body:has(.hero) .generation-section { margin: 24px 0 30px !important; }
 
-  /* Match the compact Sosa ancestor-node treatment, not the larger decorative family tiles. */
-
-
-
-
-
-
-  @media(max-width:600px) {
-
-
-
-  }
 }
 
 
