@@ -31,7 +31,7 @@
     }
     function cleanName(raw) {
       var surname = "", given = raw || "";
-      var sm = given.match(/\/(.*?)\/);
+      var sm = given.match(/\/(.*?)\//);
       if (sm) { surname = sm[1].trim(); given = given.replace(sm[0], " ").replace(/\s+/g, " ").trim(); }
       return { given: given, surname: surname, display: (given + " " + surname).trim() || "Osoba bez imienia" };
     }
