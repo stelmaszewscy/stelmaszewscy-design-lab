@@ -86,7 +86,7 @@
           if (pid && people[pid]) { add(pid, -1); edge(pid, rootId, "parent", fid); }
         });
         f.children.forEach(function (cid) {
-          if (cid !== rootId && people[cid]) { add(cid, 0); }
+          if (cid !== rootId && people[cid]) { add(cid, 0); [f.husband, f.wife].forEach(function (pid) { if (pid && people[pid]) edge(pid, cid, "parent", fid); }); }
         });
       });
     }
