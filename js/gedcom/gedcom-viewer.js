@@ -240,7 +240,7 @@
     });
     viewport.addEventListener("pointermove", function (e) {
       if (!pointers[e.pointerId]) return;
-      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY, onNode: pointers[e.pointerId].onNode };
       var pts = pointerList();
       if (pts.length >= 2 && pinch) {
         var rect = viewport.getBoundingClientRect(), cx = (pts[0].x + pts[1].x) / 2 - rect.left, cy = (pts[0].y + pts[1].y) / 2 - rect.top;
