@@ -2,7 +2,7 @@ import { chromium } from "playwright";
 
 const base = "http://127.0.0.1:4173";
 const pages = [
-  { name: "strona główna", path: "/index.html", ready: "#grid a.card", min: 1 },
+  { name: "strona główna", path: "/index.html", ready: "#grid a.card", min: 1, expectedSchemeNodes: 15, expectedSchemeLinks: 8 },
   { name: "karta osoby", path: "/osoba.html?id=jan-stelmaszewski", ready: "#app .ped .p", min: 15 },
   { name: "karta dziecka", path: "/osoba-2.html?id=agnieszka-stelmaszewska", ready: "#app .hero h1", min: 1, expectedFallbacks: 2 },
   { name: "drzewo rodziny", path: "/rodzina.html?id=stelmaszewski", ready: "#app ol.chain > li", min: 1 },
@@ -41,6 +41,10 @@ try {
             title: document.title,
             count: document.querySelectorAll(selector).length,
             fallbacks: document.querySelectorAll(".portrait-fallback").length,
+            schemeNodes: document.querySelectorAll("#schemat .sbox").length,
+            schemeLinks: document.querySelectorAll("#schemat a.sbox").length,
+            schemeWidths: [...document.querySelectorAll("#schemat .sbox")].map(node => Math.round(node.getBoundingClientRect().width)),
+            schemeOverflow: (() => { const el = document.querySelector(".schemat-inner"); return el ? el.scrollWidth - el.clientWidth : -1; })(),
             hasMainCss: links.some(href => href.startsWith("style.css")),
             hasPrintCss: links.some(href => href.startsWith("druk.css")),
             cssRuleCounts: [...document.styleSheets].map(sheet => { try { return sheet.cssRules.length; } catch { return -1; } }),
@@ -50,6 +54,10 @@ try {
         if (!result.title) errors.push("brak tytułu dokumentu");
         if (result.count < item.min) errors.push("za mało elementów kontrolnych: " + result.count);
         if (item.expectedFallbacks && result.fallbacks < item.expectedFallbacks) errors.push("brak oczekiwanych placeholderów zdjęć: " + result.fallbacks);
+        if (item.expectedSchemeNodes && result.schemeNodes !== item.expectedSchemeNodes) errors.push("schemat pokrewieństwa: oczekiwano " + item.expectedSchemeNodes + " węzłów, jest " + result.schemeNodes);
+        if (item.expectedSchemeLinks && result.schemeLinks !== item.expectedSchemeLinks) errors.push("schemat pokrewieństwa: oczekiwano " + item.expectedSchemeLinks + " linków, jest " + result.schemeLinks);
+        if (item.expectedSchemeNodes && result.schemeWidths.some(width => width < 70)) errors.push("schemat pokrewieństwa ma zbyt wąski kafelek: " + result.schemeWidths.join(","));
+        if (item.expectedSchemeNodes && result.schemeOverflow > 2) errors.push("schemat pokrewieństwa wychodzi poza obszar: " + result.schemeOverflow + " px");
         if (!result.hasMainCss || !result.hasPrintCss) errors.push("brak jednego z dwóch arkuszy CSS");
         if (result.cssRuleCounts.length < 2 || result.cssRuleCounts.some(count => count < 1)) errors.push("arkusz CSS nie został poprawnie sparsowany: " + result.cssRuleCounts.join(","));
 
