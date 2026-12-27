@@ -75,7 +75,7 @@
   var pointerPoints = {}, drag = null, pinch = null;
   var rootId = String(cfg.root || "").replace(/^@|@$/g, "");
   var modeSpecs = {
-    ancestors: { chart: "relatives", maxAncestorGenerations: 4, maxDescendantGenerations: 0 },
+    ancestors: { chart: "relatives", maxAncestorGenerations: 4, maxDescendantGenerations: 4 },
     descendants: { chart: "hourglass", maxAncestorGenerations: 0, maxDescendantGenerations: 4 },
     all: { chart: "relatives", maxAncestorGenerations: 4, maxDescendantGenerations: 4 }
   };
