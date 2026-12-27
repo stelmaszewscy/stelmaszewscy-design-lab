@@ -308,6 +308,8 @@
   setupInteractions();
 
   function fail(error) {
+    section.classList.remove("gedcom-is-loading");
+    svg.style.visibility = "visible";
     status.classList.add("error");
     status.textContent = "Nie udało się uruchomić drzewa Topola: " + (error && error.message ? error.message : String(error));
     console.error("GEDCOM Topola viewer:", error);
