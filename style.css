@@ -1075,3 +1075,30 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
     background: #8b1e1e !important;
   }
 }
+
+/* Ostateczne dopasowanie rozdziału Stelmaszewskich: cienka linia i wyraźny przycisk. */
+#stelmaszewscy .stel-chapter h2 {
+  border-bottom: 1px solid var(--gold) !important;
+  color: #d7b36a !important;
+  text-shadow: 0 1px 8px rgba(0,0,0,.24) !important;
+}
+#stelmaszewscy a.stel-chapter-link,
+#stelmaszewscy a.stel-chapter-link:link,
+#stelmaszewscy a.stel-chapter-link:visited {
+  display: inline-block;
+  color: #f7e6bd !important;
+  -webkit-text-fill-color: #f7e6bd !important;
+  background: #14283c !important;
+  background-color: #14283c !important;
+  border: 1px solid #c09a55 !important;
+  text-decoration: none !important;
+  box-shadow: 2px 2px 0 #9c793d !important;
+}
+#stelmaszewscy a.stel-chapter-link:hover,
+#stelmaszewscy a.stel-chapter-link:focus,
+#stelmaszewscy a.stel-chapter-link:focus-visible {
+  color: #fff3d6 !important;
+  -webkit-text-fill-color: #fff3d6 !important;
+  background: #8b1e1e !important;
+  background-color: #8b1e1e !important;
+}
