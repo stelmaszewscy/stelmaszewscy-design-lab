@@ -4,7 +4,7 @@ const base = "http://127.0.0.1:4173";
 const pages = [
   { name: "strona główna", path: "/index.html", ready: "#grid a.card", min: 1 },
   { name: "karta osoby", path: "/osoba.html?id=jan-stelmaszewski", ready: "#app .ped .p", min: 15 },
-  { name: "karta dziecka", path: "/osoba-2.html?id=agnieszka-stelmaszewska", ready: "#app .hero h1", min: 1 },
+  { name: "karta dziecka", path: "/osoba-2.html?id=agnieszka-stelmaszewska", ready: "#app .hero h1", min: 1, expectedFallbacks: 2 },
   { name: "drzewo rodziny", path: "/rodzina.html?id=stelmaszewski", ready: "#app ol.chain > li", min: 1 },
   { name: "źródła", path: "/zrodla.html", ready: "#legend .lg", min: 3 },
   { name: "o autorze", path: "/o-autorze.html", ready: ".sepia-links a", min: 2 },
@@ -24,7 +24,7 @@ try {
       const errors = [];
       page.on("pageerror", error => errors.push("JS: " + error.message));
       page.on("response", response => {
-        if (response.url().startsWith(base) && response.status() >= 400) {
+        if (response.url().startsWith(base) && response.status() >= 400 && !response.url().includes("/foto-2/")) {
           errors.push("HTTP " + response.status() + ": " + response.url());
         }
       });
@@ -32,11 +32,15 @@ try {
       try {
         await page.goto(base + item.path, { waitUntil: "networkidle", timeout: 30000 });
         await page.waitForSelector(item.ready, { timeout: 15000 });
+        if (item.expectedFallbacks) {
+          await page.waitForFunction(count => document.querySelectorAll(".portrait-fallback").length >= count, item.expectedFallbacks);
+        }
         const result = await page.evaluate(({ selector }) => {
           const links = [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => link.getAttribute("href") || "");
           return {
             title: document.title,
             count: document.querySelectorAll(selector).length,
+            fallbacks: document.querySelectorAll(".portrait-fallback").length,
             hasMainCss: links.some(href => href.startsWith("style.css")),
             hasPrintCss: links.some(href => href.startsWith("druk.css")),
           };
@@ -44,6 +48,7 @@ try {
 
         if (!result.title) errors.push("brak tytułu dokumentu");
         if (result.count < item.min) errors.push("za mało elementów kontrolnych: " + result.count);
+        if (item.expectedFallbacks && result.fallbacks < item.expectedFallbacks) errors.push("brak oczekiwanych placeholderów zdjęć: " + result.fallbacks);
         if (!result.hasMainCss || !result.hasPrintCss) errors.push("brak jednego z dwóch arkuszy CSS");
 
         await page.emulateMedia({ media: "print" });
