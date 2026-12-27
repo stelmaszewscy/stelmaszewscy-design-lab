@@ -99,11 +99,6 @@
           spouse(id, f.husband === id ? f.wife : f.husband, gen, fid);
         });
       }
-      if ((mode === "ancestors" || mode === "all") && gen < 0) {
-        (p.famc || []).forEach(function (fid) {
-          var f = families[fid]; if (f && f.husband && f.wife) spouse(f.husband, f.wife, gen, fid);
-        });
-      }
     });
     edges = edges.filter(function (e) { return nodes[e.a] && nodes[e.b]; });
     // Build explicit family units from the GEDCOM FAM records. A family is
