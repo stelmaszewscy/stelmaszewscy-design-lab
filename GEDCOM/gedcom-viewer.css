@@ -168,3 +168,16 @@
 @media(prefers-reduced-motion:reduce){
   .gedcom-button,.gedcom-mode{transition:none!important;}
 }
+
+
+/* Topola 4 renderer integration — Royal Archive palette and viewport. */
+.gedcom-topola .gedcom-viewport{background:var(--paper,#e9dcc0);touch-action:none;cursor:grab;}
+.gedcom-topola .gedcom-viewport:active{cursor:grabbing;}
+.gedcom-topola .gedcom-svg{width:100%;height:100%;display:block;overflow:visible;}
+.gedcom-topola .gedcom-world{transform-origin:0 0;}
+.gedcom-topola .gedcom-topola-chart{overflow:visible;}
+.gedcom-topola .gedcom-mode:disabled{opacity:.55;cursor:wait;}
+.gedcom-topola .gedcom-status{min-height:1.2em;}
+@media(prefers-reduced-motion:reduce){
+  .gedcom-topola .gedcom-viewport{scroll-behavior:auto;}
+}
