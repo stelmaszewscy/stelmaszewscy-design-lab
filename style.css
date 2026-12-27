@@ -661,6 +661,35 @@ footer{margin-top:38px;text-align:center;font:.78rem 'Courier New',monospace;bor
 }
 
 
+
+/* Consistent, more generous vertical rhythm across the merged pages. */
+@media screen {
+  /* Homepage: preserve the original layout, with clearer separation of sections. */
+  body:has(.ticker) .wrap > h2 { margin-top: 40px; margin-bottom: 10px; }
+  body:has(.ticker) .grid { row-gap: 20px; }
+
+  /* Ancestor/Sosa pages: undo the overly compressed merged-card rhythm. */
+  #app .generation-section { margin: 28px 0 34px !important; }
+  #app .generation-section + .generation-section { margin-top: 32px !important; }
+  #app h3.gen { margin: 28px 0 12px !important; padding: 10px 14px !important; }
+  #app .anc-grid { gap: 14px !important; margin: 16px 0 32px !important; }
+  #app .sosa-pair { padding: 12px 14px !important; }
+  #app .sosa-pair-members { gap: 10px !important; }
+  #app .sosa-pair .anc-card { padding: 11px 10px !important; }
+
+  /* Family/person panels: consistent breathing room without changing content order. */
+  #app > .panel { margin-bottom: 30px !important; }
+  #app > .panel + .panel { margin-top: 30px !important; }
+}
+@media screen and (max-width: 650px) {
+  #app .generation-section { margin: 22px 0 28px !important; }
+  #app h3.gen { margin: 24px 0 10px !important; padding: 9px 10px !important; }
+  #app .anc-grid { gap: 10px !important; margin: 12px 0 26px !important; }
+  #app .sosa-pair { padding: 9px 8px !important; }
+  #app .sosa-pair-members { gap: 8px !important; }
+  #app .sosa-pair .anc-card { padding: 9px 8px !important; }
+}
+
 /* Zachowanie tła po scaleniu arkuszy stron: każda podstrona zachowuje własny wariant. */
 
 @media screen { body:has(.ticker){background:radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.18),transparent 55%),radial-gradient(ellipse at 80% 90%,rgba(0,0,0,.18),transparent 55%),repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 4px),var(--paper)} body:has(.ped){background:var(--paper)} }
