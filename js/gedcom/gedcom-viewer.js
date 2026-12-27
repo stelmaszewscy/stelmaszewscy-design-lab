@@ -178,7 +178,8 @@
       }
       if (p.deceased && p.occupation) lines.push(["Zawód", p.occupation]);
       lines.forEach(function (x) { var row = html("p", "gedcom-detail-row"); row.appendChild(html("b", "", x[0] + ": ")); row.appendChild(document.createTextNode(x[1])); detail.appendChild(row); });
-      var mappedId = (opts.people || {})[p.id] || (p.id === rootId ? opts.personId : null);\n      var card = (window.OSOBY || []).find(function (x) { return x.id === mappedId || x.gedcomId === p.id; });
+      var mappedId = (opts.people || {})[p.id] || (p.id === rootId ? opts.personId : null);
+      var card = (window.OSOBY || []).find(function (x) { return x.id === mappedId || x.gedcomId === p.id; });
       if (card) { var a = html("a", "gedcom-person-link", "Otwórz kartę osoby →"); a.href = "osoba.html?id=" + encodeURIComponent(card.id); detail.appendChild(a); }
     }
     function draw() {
@@ -220,7 +221,8 @@
         draw();
       })
       .catch(function (err) { status.className = "gedcom-status error"; status.textContent = "Nie udało się wczytać drzewa: " + err.message; });
-    document.addEventListener("fullscreenchange", function () { setTimeout(function () { var r = viewport.getBoundingClientRect(); svg.setAttribute("viewBox", "0 0 " + Math.max(1, r.width) + " " + Math.max(1, r.height)); fit(); }, 120); });\n    global.addEventListener("resize", function () { var r = viewport.getBoundingClientRect(); svg.setAttribute("viewBox", "0 0 " + Math.max(1, r.width) + " " + Math.max(1, r.height)); fit(); });
+    document.addEventListener("fullscreenchange", function () { setTimeout(function () { var r = viewport.getBoundingClientRect(); svg.setAttribute("viewBox", "0 0 " + Math.max(1, r.width) + " " + Math.max(1, r.height)); fit(); }, 120); });
+    global.addEventListener("resize", function () { var r = viewport.getBoundingClientRect(); svg.setAttribute("viewBox", "0 0 " + Math.max(1, r.width) + " " + Math.max(1, r.height)); fit(); });
     return { element: section };
   }
   global.GedcomViewer = { init: init };
